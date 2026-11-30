@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facta · Ranking Comercial</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: competição comercial interna, orgulhosa e clara — placar de campeonato
+   IDEA: o pódio de um campeonato, com quadro de medalhas
+   PICTURE: pódio grande com os 3 gerentes comerciais da categoria escolhida
+   COLOUR and TYPE: azul Facta dominante, branco, ouro/prata/bronze como acento; Nunito Sans
+   LAYOUT: faixa azul com logo e período, abas das 5 categorias, pódio, regionais + superintendente, quadro geral */
+:root{color-scheme:light dark;--bg:light-dark(#F3F8FC,#071622);--card:light-dark(#fff,#0E2435);--ink:light-dark(#0B2A40,#E6F1F9);--mute:light-dark(#5B7487,#93AEC2);--line:light-dark(#D6E6F1,#1D3A50);--azul:#0081CA;--azul2:#00609A;--noite:#004A78;--claro:light-dark(#E6F3FB,#12324A);--laranja:#F47B20;--laranja2:#D9620B;--ouro:#E5B22F;--prata:#AEBBC6;--bronze:#C7864A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(160deg,var(--azul) 0%,var(--azul2) 60%,var(--noite) 100%);color:#fff;padding:20px max(5vw,16px) 0}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar img{height:clamp(52px,6.5vw,84px);width:auto;display:block;margin:4px 0}
+.slogan{font-weight:600;opacity:.85;font-size:clamp(14px,1.3vw,17px);border-left:1px solid rgba(255,255,255,.35);padding-left:16px;align-self:center}
+.sp{flex:1}
+.per{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button,input,textarea{font:inherit}
+select{height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;padding:0 12px;font-weight:700}
+select option{color:#0B2A40}
+.btn{height:44px;border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;background:#fff;color:var(--azul2)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn.az{background:var(--azul);color:#fff}.btn.lt{background:var(--claro);color:var(--azul2)}
+:root:not([data-theme=light]) .btn.lt{color:light-dark(var(--azul2),#9fd3f5)}
+button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.hero{max-width:1240px;margin:0 auto;padding:22px 0 0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.sub{margin:0 0 18px;opacity:.9;max-width:70ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.tabs a{flex:none;scroll-snap-align:start;color:var(--laranja2);text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;background:#fff;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,30,60,.25);transition:background .15s,color .15s,transform .15s}
+.tabs a:hover{border-color:var(--laranja)}
+.tabs a[aria-current=true]{background:var(--laranja);color:#fff;border-color:#fff;transform:translateY(-1px)}
+@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible;padding-bottom:18px;gap:8px}}
+main{max-width:1240px;margin:0 auto;padding:26px max(5vw,16px) 40px}
+.cat-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.1;font-weight:900}
+.note{color:var(--mute);font-size:14px;margin:0 0 18px}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:14px;max-width:860px;margin:10px auto 26px}
+.p{display:flex;flex-direction:column;align-items:center;text-align:center}
+.av{width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(20px,2.6vw,30px);color:#fff;background:var(--azul);border:5px solid var(--c);box-shadow:0 10px 24px rgba(0,60,100,.25);position:relative}
+.av b{position:absolute;bottom:-10px;right:-6px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#3a2a00;display:grid;place-items:center;font-size:16px;border:3px solid var(--card)}
+.nm{font-weight:900;font-size:clamp(17px,2.4vw,26px);margin-top:16px;line-height:1.15;text-wrap:balance}
+.p1 .nm{font-size:clamp(19px,2.8vw,30px)}
+#tb-medalhas tr.lider strong{font-size:22px}
+.tm{color:var(--mute);font-size:13px}
+.val{font-weight:900;font-size:clamp(18px,2.4vw,26px);color:var(--azul);white-space:nowrap;margin:4px 0 10px}
+:root:not([data-theme=light]) .val{color:light-dark(var(--azul),#5cc0f5)}
+.step{width:100%;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:rgba(0,0,0,.55);font-weight:900;font-size:clamp(28px,4vw,46px);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+.p1{--c:var(--ouro);order:2}.p1 .step{height:170px}.p1 .av{width:clamp(80px,11vw,116px)}
+.p2{--c:var(--prata);order:1}.p2 .step{height:120px}
+.p3{--c:var(--bronze);order:3}.p3 .step{height:86px}
+.vazio{opacity:.45}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duo .card{padding:22px 24px}.duo h3{font-size:20px;margin-bottom:6px}
+.hl{display:flex;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line)}.hl:first-of-type{border-top:0}
+.hl .av{width:clamp(68px,7vw,88px);flex:none;--c:inherit;border-color:var(--c)}.hl .av b{background:var(--c)}
+.hl:first-of-type .av{width:clamp(80px,8.5vw,104px)}
+.hl-t{flex:1}.hl .trophy{flex:none;filter:drop-shadow(0 4px 6px rgba(0,40,70,.18))}.hl:first-of-type .trophy{width:58px;height:58px}.hl-n{font-weight:900;font-size:clamp(17px,1.8vw,21px);line-height:1.2}
+.hl-v{font-weight:900;font-size:clamp(22px,2.6vw,30px);color:var(--azul);white-space:nowrap;margin-top:4px}
+:root:not([data-theme=light]) .hl-v{color:light-dark(var(--azul),#5cc0f5)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.av img,.mini img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mini{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:900;font-size:14px}
+.pess{display:flex;align-items:center;gap:10px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.fc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fc .mini{width:56px;height:56px;font-size:18px}
+.fc .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fc .btn{height:36px;padding:0 12px;font-size:14px}
+.fc .btn.lk{background:transparent;color:var(--mute);padding:0 6px}
+input.txt{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px;min-width:220px}
+.md{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--c);color:#3a2a00}
+.row .v{font-weight:900;white-space:nowrap;text-align:right}
+.meter{height:6px;border-radius:3px;background:var(--claro);margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--azul)}
+.sup{display:flex;gap:16px;align-items:center}
+.sup .av{--c:var(--ouro);flex:none}
+.trophy{flex:none}
+.sec{margin-top:34px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:800}
+td.n,th.n{text-align:right;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+details{margin-top:30px}
+summary{cursor:pointer;font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.msg{font-size:14px;font-weight:700;min-height:1.5em}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--claro);color:var(--azul2)}
+:root:not([data-theme=light]) .badge{color:light-dark(var(--azul2),#9fd3f5)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.seg button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.giro{margin:-8px 0 14px}
+#tb-medalhas{font-size:16px}
+#tb-medalhas th{font-size:14px}
+#tb-medalhas td{padding:14px 12px;vertical-align:middle}
+#tb-medalhas .mini{width:52px;height:52px;font-size:17px}
+#tb-medalhas strong{font-size:18px}
+#tb-medalhas .tm{font-size:13px}
+#tb-medalhas .pos{font-size:22px;font-weight:900;color:var(--mute)}
+#tb-medalhas td.n{font-size:22px;font-weight:900}
+#tb-medalhas td.n strong{font-size:24px;color:var(--azul)}
+.medn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;position:relative;cursor:help;border-radius:8px;padding:4px 6px;margin:-4px -6px}
+.medn:hover,.medn:focus-visible{background:var(--claro);outline:none}
+.medn::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:max-content;max-width:min(360px,80vw);white-space:pre-line;text-align:left;font-size:13px;font-weight:600;line-height:1.5;color:#fff;background:#0B2A40;padding:10px 12px;border-radius:10px;box-shadow:0 10px 24px rgba(0,30,50,.3);opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}
+.medn:hover::after,.medn:focus::after{opacity:1;visibility:visible}
+#tb-medalhas tbody tr:nth-last-child(-n+2) .medn::after{top:auto;bottom:calc(100% + 8px)}
+.med{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,transparent 20%),var(--c);box-shadow:inset 0 -2px 0 #0002,0 1px 2px #0003;flex:none}
+#tb-medalhas tr.lider td{background:color-mix(in srgb,var(--c) 10%,transparent)}
+#tb-medalhas tr.l1{--c:var(--ouro)}#tb-medalhas tr.l2{--c:var(--prata)}#tb-medalhas tr.l3{--c:var(--bronze)}
+#tb-medalhas tr.lider .pos{color:var(--ink)}
+#tb-medalhas tr.lider .mini{box-shadow:0 0 0 3px var(--c)}
+#med-tabs button{min-height:48px;font-size:17px;padding:0 20px}
+@media(max-width:600px){#tb-medalhas thead{display:none}#tb-medalhas tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 10px;border-bottom:1px solid var(--line)}
+#tb-medalhas td{border:0;padding:0;background:none!important}#tb-medalhas tr.lider{background:color-mix(in srgb,var(--c) 10%,transparent)}
+#tb-medalhas td:nth-child(2){flex:1 1 70%}#tb-medalhas td.sub{flex-basis:100%;font-size:13px;color:var(--mute);padding-left:42px}#tb-medalhas td.sub::before{content:'Equipe: '}
+#tb-medalhas td.n{font-size:18px}#tb-medalhas td.tot{margin-left:auto}#tb-medalhas td.tot::before{content:'Total ';font-size:13px;color:var(--mute);font-weight:700}
+#tb-medalhas .mini{width:40px;height:40px;font-size:14px}#tb-medalhas .pos{font-size:18px}#tb-medalhas strong{font-size:16px}#tb-medalhas tr.lider strong{font-size:19px}
+.medn::after,#tb-medalhas tbody tr:nth-last-child(-n+2) .medn::after{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:none;font-size:14px}}.giro-txt{font-size:14px;font-weight:700;color:var(--azul2);margin-bottom:6px}
+:root:not([data-theme=light]) .giro-txt{color:light-dark(var(--azul2),#9fd3f5)}
+.giro-bar{height:4px;border-radius:2px;background:var(--claro);overflow:hidden}.giro-bar i{display:block;height:100%;width:0;background:var(--azul)}
+.giro-bar i.anda{animation:enche var(--dur,30s) linear forwards}@keyframes enche{to{width:100%}}
+.btn.ghost[aria-pressed=false]{opacity:.7}
+.fx{animation:sobe .6s ease-out both}
+@keyframes sobe{from{transform:translateY(18px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx{animation:none}}
+body.tv .acts-tv select,body.tv #auto,body.tv details,body.tv #sec-campeoes{display:none}
+body.v-med #palco,body.v-med #sec-campeoes{display:none}body:not(.v-med) #sec-medalhas{display:none}body.v-med #sec-medalhas{margin-top:0}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.slogan{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}.p1 .step{height:120px}.p2 .step{height:86px}.p3 .step{height:62px}.pod{gap:8px}.hl .trophy{width:38px;height:38px}.hl:first-of-type .trophy{width:44px;height:44px}.hl{gap:12px}.av{width:72px}.p1 .av{width:84px}.av b{width:26px;height:26px;font-size:13px;bottom:-8px;right:-8px}.stack td{padding-inline-start:9em}.stack td::before{width:8.5em;margin-inline-start:-9em}}
+
+/* ---------- visual moderno (arena) ---------- */
+body{font-variant-numeric:tabular-nums}
+.arena{position:relative;border-radius:24px;padding:clamp(20px,3vw,34px);margin-bottom:20px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#0f5c93 0%,#08385d 45%,#05213a 100%);box-shadow:0 24px 50px rgba(0,30,60,.28)}
+.arena::before{content:'';position:absolute;inset:0;background:radial-gradient(40% 35% at 50% 38%,rgba(245,197,66,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 80px);pointer-events:none}
+.arena>*{position:relative}
+.arena h2{color:#fff}.arena .note,.arena .tm{color:rgba(255,255,255,.72)}
+.arena .badge,:root:not([data-theme=light]) .arena .badge{background:rgba(255,255,255,.14);color:#fff}
+.ar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.ar-head{display:block}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:4px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.k-l{display:block;font-size:12px;font-weight:800;color:rgba(255,255,255,.7)}
+.k-v{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:900;white-space:nowrap}
+.k-d{display:block;font-size:12px;color:rgba(255,255,255,.65);font-weight:700}.k-d.up{color:#5BE39B}.k-d.down{color:#FF8A80}
+.arena .pod{margin-top:26px}
+.arena .nm{color:#fff}.arena .val,:root:not([data-theme=light]) .arena .val{color:#A8E6FF;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.arena .av{border-width:5px;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+.arena .av b{border-color:#08385d}
+.arena .step{position:relative;border-radius:18px 18px 6px 6px;color:rgba(0,0,0,.5);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 40%,color-mix(in srgb,var(--c) 60%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 30px rgba(0,0,0,.35)}
+.arena .step::after{content:'';position:absolute;left:8%;right:8%;bottom:-14px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.coroa{width:58px;height:36px;margin-bottom:-6px;filter:drop-shadow(0 4px 10px rgba(245,197,66,.6));animation:flut 3s ease-in-out infinite}
+@keyframes flut{50%{transform:translateY(-5px)}}
+.mov{display:inline-block;font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.mov.up{background:rgba(46,204,113,.18);color:#2ecc71}.mov.down{background:rgba(255,99,71,.18);color:#ff7a66}.mov.eq{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}.mov.novo{background:rgba(127,211,255,.18);color:#7FD3FF}
+.seqbox{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.seqbox h3{margin:0 0 10px;font-size:16px;color:rgba(255,255,255,.85)}
+.seq{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.seq li{display:grid;grid-template-columns:44px 40px minmax(0,1fr) auto auto;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;transition:background .15s,transform .15s}
+.seq li:hover{background:rgba(255,255,255,.11);transform:translateX(2px)}
+.sq-pos{font-weight:900;font-size:18px;color:rgba(255,255,255,.75)}
+.sq-n{display:flex;flex-direction:column;min-width:0}.sq-n strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.sq-v strong{font-size:18px;color:#A8E6FF}
+.duo .card{border:0;box-shadow:0 10px 30px rgba(0,40,70,.10);border-radius:20px}
+.card,.kpi,.seq li{transition:box-shadow .2s}
+.duo .card:hover{box-shadow:0 16px 36px rgba(0,40,70,.16)}
+.meter{height:8px;border-radius:4px}.meter i{border-radius:4px;background:linear-gradient(90deg,var(--azul),#38B6FF)}
+#sec-campeoes table,#tb-medalhas{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,40,70,.08)}
+#sec-campeoes th,#tb-medalhas th{background:light-dark(#F3F8FC,#0B2233);text-transform:none}
+@media(max-width:760px){.kpi{padding:10px}.k-v{font-size:18px}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seq li{grid-template-columns:30px 36px minmax(0,1fr) auto;gap:4px 8px;padding:10px}.seq li .mov{grid-column:4;justify-self:end;margin:0}
+  .sq-n strong{white-space:normal;font-size:14px;line-height:1.2}.sq-n .tm{font-size:11px}.sq-v strong{font-size:16px}.sq-v .tm{display:none}.seq .mini{width:36px;height:36px;font-size:13px}
+  .arena .p .tm{font-size:11px;line-height:1.3}.arena .nm{font-size:16px}.arena .p1 .nm{font-size:18px}
+  .coroa{width:44px;height:28px}.arena{border-radius:18px}}
+#quadro tr.atual td{background:color-mix(in srgb,var(--laranja) 9%,transparent)}#quadro tr.atual td:first-child{box-shadow:inset 4px 0 0 var(--laranja)}
+@media (prefers-reduced-motion:reduce){.coroa{animation:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top">
+  <div class="bar">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbkAAACGCAYAAABAD/TkAAA74ElEQVR42u2deZgcVdX/P+mZYZJMJiskJCEhJBATIJAQQmQRwRd8UREVERBBEHBFkR8qAr7ihvKKvBJlUYy4oyiKiLKDLBIghEgwBELIMtnXyTaZLTOZ+/vjnnq4FNVV1d23uqt67nmefjKT6a6uuvfcs5/v6aOUwpEjR44cxaapwNtjvK8H2AWsBpYAG93SlZ9q3RI4cuTIUUF0LvAlQMVUdK3AUuAe4BfAWreE5aOcWwJHjhw5ik11wIHyc58YrxpgIHAE8A3gLuAYt4xOyTly5MhRGmkgMKbIz9YARwOzgWluKZ2Sc+TIkaO00XBg3xKvcbB4dY1uOZ2Sc+TIkaM00RhgiIXrnAT8l1tOp+QcOXLkKE10INDXwnUagPc4GeyUnCNHjhylTcn1sXStKbiQpVNyjhw5cpQSqgfGW7zeIKC/W1an5Bw5cuQoDdQI7O+WwSk5R44cOapGGiEvW7QdjYjiCId4UozyruONhsxqpU40okJWeK0mJYaVAjoIbvStrcC97JFXD46S4B0F7LawvmOAwRafqwmNhpIWmVlfge/tAbqS5P2sK7l+YlmNlTDCGGAkMBRdvVQvh6MaFV078DVgYQrvrUH2ZDI6UT8O2AddlVZf4f3IAa8BXwVafH/7BHBWmZVNt+xlK7AFWCbCbwka87Cd3hNVGgrsJ7wzFhiN7ksbiM5d1Rap6HqA9cC9wH1iHBIQijw6RNDvQVdD9sWu/HpvguehD7BYeCmKjgOuFnlZTgXXLgbnVuH75WgItBXAjt6o5GqF+Q8FpgNHAQfJQehf5g2qNL0ijEGKkvKHAiej+38mA3sDe6XQyGgTy56AcNS7UuBldgKbZI//BTwEvJxHOGeZBgNvQ6N/HAUcLkpuUEJ8cwZwPXCdeA/4qiZ/I4q2JwSxxOY9vV+UXJL05ZhKri9wvCjeSvJ+N7BN7nku8CAwrxSFV5sRC28/NN7b+8TaGp0Cj6DS9LRYp6QgGX8icJ4ckn0ysC+v5lEY6+WgVfL++4jA8byZ/wa+CMwBfgc8EuCBkrHijcOAd6MboieJUqspU4ThEuAxWU+T+surrsxGe5IyuEuMpTjULF5Vvwrzfp04LcPFu/wUMB+N+fkXipjkUJvyct0jgbPlMBxQoZhxGqkLeLzCOZw6UW6fF++nISNrt0dCOPkO+u6U8VkfOfAfEsXwOHAL8KhYvVmhscBpwIdFyQ2pkDExHJgZoOQGVWGNQiewIeZ7W9BFMENTaBSdABwLnA/cJgqvJctKrkGE57nosNewXu6xBdEaceErRePQo0bOSeGhiKIdwKI8f1uHzo2l1ZhqAE6VqMbtwI9I99iWHDpsfSY6VDgxJTInyCAbUIVKbkeBntwWMUZI6fSHo8RAeg/wXWBB1pRcnbinX0DndQY4XZaX/gWsqpDQejfwHXQeJYs50CZ0cQd5wpXNGVDcQ4HLxSO5Ap27SBuNBy4UY3VsigzVPXkMgwFV2FK1tgBPbiewEj0SKM3UVwymw4FrgD8REdGqTdGk3c/KzQ/FURh1AH/jrYlzyhA+/iTwP9jtFSo3vUT+gp1mEQwHZeA5atA50F+Lors3Jfc1DPgY8Gl0UUlNCquSV+RRctVWuLZUlBcxUyDLM/RsB6HD9qPk3860KrlGdJz1cnTOzVE0LUIXnZST+qNL7r9EdnJv5CnXfyrE8mtFV3WdkKFnepsc8hx68jQVDE2+E12G/k7KW8BBgSG89XkgtqqNFhaYt18snm5WlP1Q4NvoStz/y2f4V1LJTZMDcarl3pNqp/uIH2e3peC+CVxaBYU/q4FnIt4zP2MHHXT18Sx0a8TDVKaY4xLx3tLu5W8ENucxuKuJWig8jP2SGAFZiqY1oPuF24Cbg5R6rkK9bucCf0SHJ52CK+yA/oPy5km/jM6TVkNl6yPoEE4YzUOHLbNG+wPfR5fkl5OmA3eIoBmREUNnZy/w5JYUARTxekjlcZppgPDfqWnArhwEfB24iWzkPdIopBeU8fvOFyVXDYbIVhHGPTGEw78z+oxT0UVBg8pkrJ4F/AHd4pMVz3cFbw1r5aqw0O1BdLUkBWJpPk52J7Z/O8jIy5W5T+ZW4Crs4r/1FtoO/LaMBSfHi0FSLWGcu4FnY7yvFfgr2epBw4ei8TGSDxFdBfw0g8bqsjxFPA1VJCvWoRuni6G/U950iE06HF03UF8JJTcRmA18lPQmpNNOD6FbBygT2vq3UtwzQxEQaLMKMBDuA/5DdmeeXSJnjoSguP4XHR4anMHK5CaC4aS6qkhW/BGdXyuG/i1eYFbpI2iUoLIquSnoxtV345q6i6Ut6E7/coH1fhp4R5Ws3SbxSBdRWH/RLXkmFWSBDgY+npDxMwv4TEZztDvRQAoEVN2uqBJ+n0+eAgzitxLcmmedskCD0O1ojeVSclNFwR3n9FRJ9CfK1zYwHd0PV1MlYZsvU1xp/R+B34uVn0U607I3N1KE57lkFxlkC/mxDx9GpwSyTCuBKym9320u8IMMT8A4DqMNKJdwiPImYIbTUZQaavtRmcIptcDF6JJ0Mt4P9wy6cOaOIq3aVjSiwl/QLQVZowPJU21GcQ3e16NxJ2syDoe3PQRF6E8ZNmpeFg/7UUvXmw38MKOKbgAa87guSSU3GrjReXAl0y6xqJZQvsTtBzK6VkrW61l08vl0OfA9JcIiXSKHfUvG1qMPOjfRYAGw4XvofHrW0w1NIUK7U4ya32RIsHsQZbeic1EPWkaG+S4aqGNZBpX/ccAEgD5KqSRiojejK7xcDq40of0TYbJyzRG7Fl1QkOQztaIbTttKVEB70BMDtqPDkguBF4AXsd/nVosGRT4LjYY+RpRHMfPFcmU8F1vQ88rmlVDE8k0xGurKzPve3m5Gt3+0yTnoKQGR5ffirUUp9fegx3qNE4N9vMU92ylGa08JfN8iXul88UBfTbgaeLIxDWYCeohtMQNsy8n7e4DPAT+zreRyaGzD/3FVlNjoc7mQ8s2MGwk8IN5cEgz3KrqM3wOX7ijxej3oEG67vHrKBF21D7rqdEQRyPV9RIiOQyP+TCXZKRsKPQrp1iI/f7FEZAaUSbFtQ/eBPisGyzJ04VCbCPFuC3zYU4BhUyfrd73F5/wHcJEo7D5FPkN3hbzNwWLgjRZFt1eBvN9PPjsFnfsfnXD4+9fAhbYTyKejBzw6BVcaPY8umFhfZpi1A0mmom22ePdNGd+XHnThwkbs9Jodiq6CPBM9RZ0EQpbTRDkXagSciK5KHVCG/OkSdG/i/eKRt6Qkr9stxp9Nei3DfWjb5bWQ0ttcDhB9caEXVkyADgGG1FpuFfgWboqADQX3aQorebdBJyTQELsVHf78eYabq5OiVnQV23x0X973EvKiDxbvcQeFjcm5LuE+yT0i8GeLh7+KdPYcjrfsrS51rE8nGj7se2LYfBsdVq9JAIBkVM4iiO+VcqAcFX/o7xfLZgHlnzJweAKM/H3gZ07BRXoM9wOfEIVnm/ahMJivenQObibJQqz9EI3OMiulCg4xDva3eL02sjXOphy0AN2y9OcEilsagZE5iz05H3L7VfKhv7ACHhxo3LcJCeBs3kZ5cmXVQC8CX8H+pO9BFBZdeT+6F46E8m7PoovSrs6AwB8hZwOLY35WO1YnCHj+ipiwe4XQXrY8uYli+fVze0UxIav7jUO/sUL3MVosfpvPdXuBITJHGhz3Nst9ef3QRQLEDFNeVcD7C/Xs7wDOQRdVZcG7Hw0MwS76zmbH5oG0Ch0i34ndwcKDcxaqzT6DTqA7imfJdqKrxn4jB/7sFBz6/dEhSyxOJH7WbXdR9HvLeZtczFyHd5aPIJlp3DeiS7qbMrQX47E7gWMl6SiqSSv9M4EpCHW1FiCgzkqhIunw9df0VDjXtlPuZRm6MmmhMHxarNkJ2IVqWuQsVkoZBfMkeuK3TYs2zln+WELRiu8DN2QQPeNA7LZ3LC1jz2sWqQ3dYnGqxSKUmtoSB2peDIwiPRU7i9AYdP8ShmpGN5VS4bLzbnRPVxrzUzl0OS+WD7PLxRXPL8+ie6lqLDZWR53lzyRwljvRhSXXZ1C411luqVG4ohNiAkw3Yy8X2lGKkjsK+CDpqEp8EZ3L+DuVy2tllfpht4JsTxUhulNBoN127PSotcXIcxyXwFlW6Gbc6zLqvQxENz5jccyPU3LRtAEd9RpuSRZtry3B+j/bcuURRTYnzkYDGK91/EGxKAajLIccVrplpdQG+t0W92NnhMdyPvb7Wx9H9z+1kt1J0/tavN42XGUlMfO3u7DXntNcW0Ks+j1UHlH8auAPrg+LUvuo9rZ8mJ3BQclYmTmLhmCYkjsUODmBs3lNxvlgDIX1FxKjstJFmYiVP85ZVJibilVyp6Lx9yqp4C4B7nU8ESooxxKOL9eFDjs3YndywhB0a0kuYfDhLRXIX9ZQHDBzIdbnPtgbSrohwjI+w7In340eODsn4+dnPHYrjrNeWZkz+D+XYD56mEXjYgewpbbI5tIPVnCu1HZ0L49TcOE0Cl2OPob8SAJKDvJe2K3UvDvh0Rx90Lmem0kW0mkkMEkU9gHoEFYDuqw8SVDlfS3uSRgY9tgEcnHPA7+sgvNju7JyOdnJTdaKoXWQ8P8BIk8a0Tn8XIK834DuT7TlPReVkzsCjVNJhYpMbgXuLNIS6Scb2MfyPaXRQmsQITaS8uP9jSoDH7QldLgPBN4FvBsdyhuVsFIrR9SDqJlb2Cuu+AnZD8vV9VLMytHAO4BT0C0lY42RUlmkdcCu2iKBfAdTOfDimwvIweXQ/UbvRIfl9kdXrOUsCsW70cMFe1I4Hbee6qTdwsA2FfOR6IkAp5RhBEg5jcKmEN59j2UeeQE9rinrNNByxXGaKys9GXk2eirAQVUkN9YCnbVFAF4eV8E+uJ8Rf/zMIeheow8nKLR2odsXelI6An4vqFo4NFvewlTgs+jcVLVN0OgI8eT2A2ZYVqh/xP7AWlxlZaKe20XABeK11VB9rTgFo1yMRcdoK0EvoXEe41jlH0VXXh6YcJjpCezD0GAxXFkLVdtLs84CQvlF6PmH+1fpFPsd5J9dNtWyt7IGDcRQDVTtlZW16OLBr6HnDdZQndM9VhWj5KZgF8iXAlHtN8UYGfNVNGB0A8n3c/w2xX1AA6tYyb2ObhgtliYB30QXXVRrSBdZo3wVqDOwi8v4HNUDAjDOcmXlatKTtx+GHsj8GSqXdqJMEGFri1Fyh1OZqd+twNNEJ4u/ih7Z0LcM9zQ35ZZrNSu5hej2h2LoeOD/0Dk4egF6REselJvp2C2seLqEPUkbTbTs2S8jHZWV49E4oh+sYtmAAaiwsVAlV4dd0NhCqFms9zA6C7isTAquEw1ZtD3Fm9xI9SIizCvys+8Ffoz92XlppdV5qlD3sVw92AL8p0rWLInKytdT8FyT0JWvJ/QS3t/iRXtqC+yPO4DKVclsidjAryU0B4s802zvT/kmD6pS5l2GLvYplE5BNymPo/fQ6pCc0wiL37OZbI3QoZdVVk5CY/se34t4f50XxchVcEouBTa0huW+zi9jQUw3ehbcppRv8oAqZd5Hi4CLmomeZ9abFNwe8mOI2p4fuInqGZC7j2UDYGeFKytHosPzvUnBgS6E6ixUydmekluo9d5dRtSGMJoH/CUjFmm10SbgLgovIrihglXBpLB9YCx2czLNIagqWaP9sFuQsaGCsxX7o0Gy3wO9cpIHhSq5cZQn3xVkkS4L+fuRlC+M2oHu1XNAq5WhewrMx/VDQ8Ad1wvXqpX8PaUjEjgXe6pk3WxjVq6qoJf7ceBcqrM9JkpnrC5GyR1YocXq8PodyA8zVl/GUNlfyU5MuproFXTRSCEVfGeQzLRrMtw+kMN+0/ueKlq3asGsnE75Ks1JYXHamkKVXF0Fi062hYRd6oCDy3QfG4EfZCj38ATprv4sdO2/hp78TgHABZeRfL8kKW4f2JlnlIntytvGKmkotj0NHCqDWVkPXFpBmU0K2gc2FKrkBlK5pP0m8se0h6Kx1ihDscktRPfqpYnmAH+rAoZdgUYlKXTqxPloNIfeSmvEog3y5Gz3ug6pEo9hoBhHNj2KSlRWnkx56xTSGMXYWqiSG0blKitXhwx93A+7GHOE5IJuJZ0YlWEH7BpRdFkcKrsd+DO6//GPBa79eOAcel8uAl8uqKeMFXzDqI7Kyn0zXlnZH7iwSgvPKCBVs9PEMCNmZWWlwGuXkz8PcxDJ94M9gw6VNWdU0F0EnAd8yCgeqpV1q7GYk9lRojLtQve1rEGj2T+MRpUpZqTOBxP08FVCyiNnUSmrEOHakwAyyd5iWCwHV1nJm0PG5S5Smwmc2It5H3SLUXuhSm5/dKVauSlqDtNkkoUZex49gXxJhg9uMzALuF288b3Q8Gw/sXigNwGfIn9fFjFRZFrFg2stsQn+NMs5ok3o8O8L6GIO255xX3QO5W0WEXlWhRgk7djvyTwaXZiFw6zEjEKVO4d/mmVFvUv4fo4YoLsTkPFno+c32qImfGjUxKw4qqlQZeXyChSd7AEeQlcnLaI6qIU3cAwPsJxDWQ88mxJv93B52aAu4B/oPrv5CVbJDROP26ZgWh/iyW1N4Bneha5+3eEwK6kUZuVI4CSLymc+cB0aHD9JgOnjLMvuNYUquVwFq3R2hqBbDEmgEgoJL/xcDuwmqpPGW1Zyq0WwpoGOs2TJdgOz0XnN5jKMRRpkuSK5OcIosU1HAseSfrg7qriy8nCLsvoxyhPFqsfuZJu3tJzVxjyA4yrEeJtDFM0oednS/hvFe7tdvJIeqpdsAxQ3pQRlvR49Ad4GPVgmBYcouEbLhtq2CKNkD3ajMwPQzcdPUFwelRRUVo7JOGblDEstM4uBy8uUptnLctHSLn8etDZmKGUklSuc2BHijTRSeBLdS7y3iQJ9HXhKDueiKhoXEqYIDkigOCgNtDd28lpbgR+WMfy6N3Zz3msj8m5N6Lyn7Qq896EnPfyZbFZWjrQ8sHZ1mT3RwywZ/LPR46woE8buYMs1CFsKVXKjqBxmZVMIJt5L6LHtxVhYLWLprheBVu2Kzc9UYyyPHUqLktsXO60u/0YXHZWLhohFa9M47I7A9VufgJIbAFyJnhKxDFdZWc50RwN2evzWUt6Qc6NlPnwLCEJtTOSIARUEZg77W9YOEimZDDzcssW6JiXPNhI71XELyzzxfXgCSo6IcOaShOZDTkeDAl+asbabcdjNU6+lvIhDQy2d6xVFTPko1cAbYLlHrt1fVBJFB1VoimxnFfTdpJFGW7ZYt6QIsHogdlpKtmcYL7EzhtHRCTyX4POcKYpuUMYqK2uSGPVSRk+unyVg792U17hosDx9oKdQJXdABUveV+LINtnueVyXorLx/gWCjhOSnymnZ300dqcPxLHEn05QmdcCn0TP8BudgTNRi104Lyg/ytBelgy8wWWEaMuh59zVWWx7WBX0JVHWwf5Ubnx5tZbwU2GU9RrLobG0VNPlsBdyKxdM1Xuxi7G5jXjzy14CXibZQoiPA79DI3DkUnwm+mG/uG6C5cbycsqHiZSv5eFUEp6hmIuh1UdXEH+sWlD0SZESOKCMedNy0y7sjH2ZhoZBS5qmogEH+llGZ9lGvFzq3xN+vhrgBOBOdLXqlAqlPuJEAIYmAK91AuUFzuiylB++IGEkKS+C8XXLHnRL0IixXIxqtX2oHGZlK45IYQUWRkhmecpAnbstwWxdDZyS4L0egwb9PhT7I3bietb3xShSwZLgvBRdtXebgaNaT3rClbaV72Dgu+hwXK5MQ3JtRVTOAz6b4P6MQ4NtnIb9sWybgzaXiPxNQworKx1RdCXTSMue0yrShz5uI6dwABr55jb0FIpV6IS8KsGL7icH/DSxlseSTG9pXIv+VfQIo8+XYW/6oMv0L0RPiFgNvCbnfJXsWxuFgTB0y54vtAA71SchT/0PotznW4pMdaB7e1/zGXTbxMA5wFJZ/7XAIcCv0ZW4bSUAZPRB5wxHoGHHLkKHKmsSAA/ZWaiSm1Aha2sXulfJEdZL7IdYtpw2pOj51qPDdcMtVqJ+A/iMCOWWEg66N/lhDDpUU5NgbykFACP8SjyrcqYl+qKrtg8yCgYoYm2VyIonKXyoLr5q046EnnUUcLEI9h5L0ZPNony+byj3FnT5/9EW+9c+CZwhPFVKlKQPuk1gtKxHbYLgIa2FKrnxFRJWr4jl48gujbEMH7WBdPVCbRVBd6jlvJJNCDkSniFYKBTTi8Dvga9U8L77GGtNEWHBD6BzSB8r0ltqj5nHLPUZayzx437oXO4O4AeGgTBPvGSb9zyUyo1ZK5ReCzIkchEVR5VqH3gwo/PbyAAwc13SllMFqQtdGq966f5ulINOgd7cbehqyyzTO4G3l2AcrMwgoPSZaEg4jNFgW3sp73cACyiw5HpghSorm4A/OX1EFoCZ16Rw6viTBFRY9RJ6sUj0mWXocUK7Mvzs/Sk+x9mT0ZFa+/q8rIX5BH0voJXFKLmR2IV/ikt3VdEMN1LWC7R/BfM/5aLFouh6G3WjCxw6Szh3v8mwF7yHgKKDAmgu2WtZavflEluAv1lqo8kaPZnPwMtFAJYOLPONvoQOnTgiEcir0ZbDA2lUcl3Ab0sUeFmkxcDDlAYH9j30HLEsUhulof4vQtcCZIk28NZc4r3oqtneRNvFSOspVMmNo3zwLp4V8r+41gES7FXax/JA2zUpfdangAd60d7uEcW+ygKo8Fcymp/bWmKlbzO6VURlLETXGhBd+WUv8+YeAuZQBAzSgZTX+v4x8Beni0iysnKgZdi19aTXqr8xxUrYNj0vSs4GLUA3bi/O2Bqs988RK4LupvDCnUrS8jzey+/oPSH79cBNhMxPzIUM1hxfRivU6/noTXPdyPgokTUpDwnOFcOps8r3dStwvWWD4yng0ySLbUk5eqQovABnNukrpsonN1eQH9rtWqq/AKsb+CnwLEUA2jZaHqxJSB7gNvSgxRYckXD7QB/LRSftKX/mn6J7wKq1paALuBn4B8mEfC8kOy0ZKywpp19TWm6TMhadhEHqPY6GFatmaMS/A7dENdnnQkaNJF1ZuQk9c+pKXE8cZeipsV1ZuTQDz92CBoG9rwoVnZeHuyFBz2MeGsfwjpR7xHss5vKbgWtIf9gyTg7yduD/SA7NpZL0dFzdkQuBMxqUoIv5NHA+utDEeXCUpYdotGUPIisFQmuBL4iiq5Zk/B5RPFeV4fw0AZ9DI2ysTHEjcJPF680HLidduKwUgTbUiU4DXV9lHt0zcqaXlDJ/azz2Kyv3oEt0v4rGQ3vQEpabo2jaG7uwVC2UVq5NBQAGPiWWbdat2nZ0iPJyyjdvsQWd3/wwOvybNsN0R8xBsYXQ/Wjg6tdTbLztjFmE9T3gy2Q/R7dH9uUiCmh6z5VhsGYrOjH4ZeB96LlSG53eKSuNwi4wc3MG93C9KIYvZbhNpUnO0VUVCvHPR4MNnyvCJi0IKZuINyiWInI+FwD/TGEUYDnxC/U60fnpj6LzjV0Z7YWbhc4TLy4UGZ2A/M0BJWrbFnTOZo54bPNc3q3iSq6/5f6cLO5nK3qG27/QIbjTqQyqD0X0JN4rh3x+CjzJe9GFDe8QwXkCGiGppkL3tCZB7/IZNOjxp0XAjiWZsTwUOH1haZHFRItkzy5CA5nXppz3O0WPzBJdUrCC7qOUCkL1fgg4KqZCaxctu1o07AI5iIudYksNnQL8GTuzATvFI7o142tSC0wHPgK8h2RC9JRoLG4EnkAXmDyZ0mrWOnTk57+AdwGHiVHVt4zK4GZ0jiZJyqHnq50DnIoeE1RfQUPjdBH6lDBG6n3oMUtHkOz4p2KU+DbgBXTP3/2l6JIgJTcejX82Cp2/2C3/7kJX9HihgQ3y80p0fHhjifO2HCVHjeginzNF+KgSwpS/RFdsVVMie7QovKNFSI9FA9/2FWXYp0ztAG1yphajQ/xPopPrWen1q5e1nCTrOAld1TscDUTgrWeN5XEwV4miKye/zERPdz8cDYE4RBR+Hckr2w3o8UI2MH4bZJ+mAzNE/u+Lnv9WnyDv7yW8oMSg6xT58ro4Sf8E/mPDQw9Sct5D7xHl1iE3sNsABHWKjExWWE4sYZ5cjxyulWSjWbYUQT1YlFx/+T1pC7dHztcOOeg7qmSNvWnoA4XvGgzhlrO4dq+XsQgnSF4Olld/eb4cyc6laxcF0JngfvUXo6QuwXO2l+xftzhRW9BRQavPFaTkHDly5MiRo6qgnFsCR44cOXLklJwjR44cOXLklJwjR44cOXLklJwjR44cOXLklJwjR44cOXLklJwjR44cOXLklJwjR44cOXJKzpEjR44cOXJKzpEjR44cOXJKzpEjR44cOXJKzpEjR44cOXJKzpEjR44cOSL+0FRHlaV+wMG8MeaiG3iF5IZCFmIM5Zs+MRHYhzfG8Sx225g4jUcPKlXCJ+vR06IrxR+HoNHrQc+WXGXhuuPQY21Ao9O/6iag5KWRwNvRs/0GoJH8N8k+/BuN8B9GI4AJvDHpYCd6lE9PmfloMnqiA3l42rzPdpGN4VMLlFLulZ5XTil1mVJqs1Jqp1Jqo1LqWqVUYwXvZ4pS6nKl1Ng872lQSv1dKdUir+vdPib+mqKUmis8slMp9ZhSanoF72esUmq+3Ms2pdSnLFyzTil1h8FXs4Uf3f6/9fVepdQ8pVSHejP1KKWalVInRXx+uFLqLqXUDlnrRUqpD1XgOUYopZ4RPtohstD/nmvk7y1KqUeUUoOirus8uXTRR4Cvo2eZbUUPJ70ZPUyz3HQI8AngbGAFcHuItX2EWI/d6DlXjkh0YOcNwFHomY8PAV8WL6dSdDDwNvRste2WhnmORA/yHCC/L3JeXN4oyg9kD0DP+9woazUIPQNyKeFzJr+BnhBeA7wk/PRoBZ7lbSJ3GtFDmV8OuNdjjZmYS9GzF124MiN0Inp691BRKlcBd1XoYDcCNwIny+9/CmGm0SLYWiUkMt9tZWI0CPge8G4J0fwauEaEWiVpP2CdhJtek1epNEmu64UqHV8F0ykS4vPW6WvAgyI3hqHTHmtD5P9lwEWydw8BX7JkpBRDYyVEuRE9nHlRAJ9Nkp/3AHNxOblMWedfQOfjnhZGfaqC9zMBOFx+7gSeC3nvHBG6yMHa6LYzMToPOF6MoJ8DPxLjotL0Z+Bh+bktRv4nDs0UzxAReEvc9hM0Xftd6BwawOMScfFyVE0Rnz8J+Kjs133AN0XJVIr+bsi9zgBZchg6J4fc8wKn5LJD24DL5ecWdPFGJWmqWIEIo4UxU2tKBG1voL8A94sAWJ+i8N12edkU3kcZv78EbHbbH2gcHyY/K3SIsbOAz88DPoBOM2ws8LNJ0A7Cw49HCW8AvC7GXslKrhZdNTcWHSOvR1e0bBQrYXPMg9bPqL7bg6766ZLf9xbPYaR83yZ0xcyWPMx/ADoPNEiusRYdmw1TDHXAcHTM2fz+Onm2CeiKnjaxGpfHFNzDDGtzm1EBOQwdWx4uh38JsCZgrXJimYyV9emLjqlvLnB9TRos6zMKHXbcA+xCx+ZXh6zTIHmBDp3WyM9r5Oexci1TuJr7Sp6DYq5Rh6y9x1v7yX4Ok2uvkLVqy/NcE+Q+9pL9WSF71U786q0hwBjZm4FGRehaWZ927FvbIwKs03p0JdxBsp4rgGUBz56TNd5PrtPf8JjWyz1vjcEn3nXqDUu4Tf5/pKztcNmHdTHOFEZoe4j83GXkg8JkwTjZ90ZZb/+zj+aNEJySsFRPjFDuWFmjgfJcO41Kz6QNsb5y32OFn3Ny7lbLWW6xmEoYIvt0rOydZxxvkHuoyeMJmWdpjHx2gNyrJ3fWyOe6Kbwych/Z2xGyz7vlvDfFMMoaDMN6T8A9NAIzjN/nEyMfF1Zd2U8pdYpUNC2Siqkuqdbpkt8XSCXdITGqZs5TSi1VSq2QSrCR8rpSqoK2KaV2y7V3SOXYOUqpWvl8vVQQ3aWUWiNVRN3ymW1KqTlKqTNCqq+OUUotVEo1KaUekCqeY5RSv1JKrTSu16GU2qCUuk8pdZrx/fmqv34i11ws95dTSp2tlPqXPEeXUqpNKfWgVDBhPM+7lVK3hazvQqXUDVJJF7cy6StSnbRZnqXHeK6Nsq7fUkqND/j8t2QtliuldhkVWi3yfytl/c1KzzOVUktkX58KqMCsFx5qktd1skbT5f+XyvqY93iXUmqqcY29lVKflz1ulvXpVkq1K6XWSgVeFA/WKqWOVUrNUko9b6xPt7za5Pnulmfqb7Fi7DRZo5VKqVvkXqYI762V++hQSq1WSp3q46/jlVK3yllr9t1zhzzHfOGTaRHVhyPl7K2Q601XSk2QM/yq7Ll3ppqFjz4To7L3CrlmUwB/mK9GOdP3yhluN75vg1LqHqXUifLeU+XvSu5lZkj171Sl1HeFPzYY1zV55CGl1IVxKvGKeA2Xa98ja+CtY4/B048LDw+z8H1XCy8tlWv3yDp1CQ8tNXitLqAq91rZ242+teoQufOqUuoXIp/qYlbBnih8utCQ5d7e7hAZd6NSanLIdT4vfLRCqrX9a3WI7KWS654dd82C/nOiHMAdRhmqd5ielH+bjcV9NaLcNCeL5tHfRSE8YzDiGnm4NuN9zUqp00V43yL30yOLuFw21CyZ3WAcEv/rcuN9Dymlvi6b7DHGQmGOduN920Rp5Nvo0fLsShb/HcJAO+X/PEbvkf/3PjdBKXW7XN9c3xeVUk/I+m421neJKPCwjZwoz9Vt3Lt3vWdkbXcb3zdfhL4pgO4ThbbL+O5uoyy8RRjV/N5bjfV6WNoJ/KXlS4xrXaGUulTWy9vLFfJ7l3GtuUqpcWKIPO4Tht7h7jbe/4gow3zK/3r5jKm4F4lgfE6+37veLlHAIywJwRuM771aeH+RsRfe984TnkIO+PVyBjzyFPEi4bu1Pv5fKcI2n6I7SZ7b46nL5VrdsjbedXca1+yQtcgnnPuLAefRbXneN1WUQLvBC82yl03GuV8nivBa45ov5Pn+RjGSVxv82iYG5xx5NRl81SFGzASL7TWniEG72xC+K+XMPSVrustQQvcppSaV8J395BlaRB52+/hjm7x2ylkzP+cpkR5jPdbKni+S+27zyb/vBpxpvwy8yeDTHnneJuEx/zldlEdG18tzefTbAD4+x1jntTGdq0AlN00EjEcrxMKfLozWKP/OFEHtMe3qEAWztwhcjxbI+1eLZX2KCOlx4vGt8TH4Y7Ih/xIBOUPeO1EO6nbj/T/MY2nc5VOebcKI58l1hss1zxFhY270B2MIjfmiyDvkkF0v1/6cKIbxxmF/xieYzPVtkH9niMBoMzb1pJA+tTsNJntA9sK73iD5/ovl3kxFMtZYoylyHzf47u80uZ+Z4g1gCOLnjPdem6d/x3uGdqMH5nkxIGbKvU2WvdttCMF75KBsE2/tLGHssXKfdxgHdpdYnkH9W/cYB22H7NNJ8iyNsj6Tpf9mo/H9t0cc8DivRjE0PMV6k6zpDtmzzwmfXC8epLeuvzXuuVl44RQR0CPk3icLvz5hrMM6MQyC7uVKn5JvMZTdFLnuaFlHc826xCjMZ1ytNNbsgjxRlAXGdy+Ve5ku+zNB+ORu+a61Inc8CuqPGyb/v9sQ8Hcppd4vz9AorwnSa2Ve7z5fVKVYBXeBGF3es88RI2Oi8FSj7NMHRXb1GEZ2sQZUrZyBGbL3zcYeXS1rOkNeextn++u+c3i3GM6TjajaRNmHOw3jqV2eKehexous8Z5rs/D3SbLuY40e2yZj/ecFRHxMY7hHFLL/+2YZ13iskN5h85dxshkezQkJE3hW3E+M99+dRygcY3gt3kPclye8klNK/drX0NgsVkk+a868519EeFweQ/7WsJqDGm0X+jzP/jGFxq+EWfzP5G3k48ZnngsRSN763uS7j6D1nS4M5inDqSHXPMV4b7eEo/zvme0TCPV5rmV+b7sow6DGTeVbp2vzHPJxIgCVzyB6bx5v+liDr7oMJeG9BhvK31ub80KeBxFcOwzBeaaFpu11huW8U57p/XnuIydr1m0IjvMiwuaTDAGhxHiIspS98z0tJAR3j/HexXlC3GcYAnFDAO9N8BnNc0NkymA5P8p3Vi8OeJZZPiPg8giD5BQj1NWdp8m4kNephoLbLUbIyIhIywsWvz9o7aeEvG+HwYPfilAQg33e+R0BcnqQ72wtl/OfL4pwunFWuwPAAk4xPN6g8PQgn5wvCHDC9HZu8TH1tBgXmGZs9sY8n7nU0PZKtP/oEEvlTl+45LKQxRvm87yuzeNxmTmmB2NYUlcY718doLj8QqNbFH5jyHPd6AtBzogpJNcaAm9GxPNtDvGoPcX5KwkbzJe98Xvd843nuibkWp8yBM3ygDBQP1GS5l5eHSKwTa/As/jDjCzzuXdK/sr8+1cMS3+bWL5xw0HmAa8tQRCd6wvDLoxAJhkknvRD4vVeGQPlo9HnUV+Zx6Nd4jvfUQgppxiRio48EY3rjWv+y5fzqhPhb0aFjon4zum+sPLmgPs8x9j3dlFwuRie103FegIBa2nKnDtFMUR97lLjvDxsIUpwo3EPT+R5Hg9B6QExam6L+dyzfc9XG3D2OwzD9ZwYPPqI7Nu2ADltGsPzA1IPUw2+6BClGXutvOrKo4EzjQqpWcCLMepWVkg1zgipbhrn+1yt9Lt4fRzrpBdjbUi14iHG708BvwqpyhkrL+++F+YpO/Wq+zahm2mjerkWSDVWgzzXCF+fzgjgUOP354FrQyqojgLOMbAofyzlu1G0SqqzRsl9jA/43ApZ14OkUvVm4CfAP+Tz5tq1oZs9a6X6qoO3oieM4w1cuBdCKqlmGhWYi4QPTBrFGygMAI8Bt4RUbU2S6j6vuurnEc2ehxn7us7XEzQB3eBaJ7//Dt3QHkXtwLNo9AdvPQaUUB4/06hg3gV8K6KpeQdwpXymTu6nJ0ZP42hj3YLO1qFGY7V3vqOaqxfLORkgFZn7BVT5hVW7HQecYdzXrcAzEd/ZJDzr8cEy377uDVxi7PsDwOwYa9SD7j/9jKztBKkELKbi8Vw0Eot3Pv83Jn8skP0cIGdscAkVn4OAI43fX8jzLD0ia34iFcm7Y7QJjBC+xzhb3b6/X2RU6d4H/DXimi3AV6TqtVWqQM2q1JnG7/+WauGwlqaXKQKg+SPCQF4p/F7CoFFTCvobsDu1xs8e7WP0cSCCd14ErIuptH4fwUDmw2/irZBS/n6bB0SIRVGXcXByAa0WBxuHvlOYaG3I9c4wDu5OuV6c9a03IGxyxs8mLROh9V05OAej0UouBR4B/iZKeLtRLp+PjjDKwdeEMNNQWXtTyfsPzxRgX0N53B6jB6av/LwcjfYS1hJytPH7Kz7D5b+lPN/ji98UUBK9zQA97i+l0NuLFERHGL8/Ij1uUdQtr5zRNjBIBHs/OWNeu8f+ss4jDSUZ1DR9pHzW6zn7a8wz0OUr/fcbmBON9/oBA04XPgENOfbHGN+5x6ew/u3j1+OAabzRn/mrAhRVi6xrrfBZvyL2dATwYcNoXy/nbWIMJTvRMArrDV4vhg4QozYOWEOPvKdHZNBwkZn9Dfk9UPhpX3meI4398DsOxxoyvR24M2bbzYKQXr+DfSgmPQHGYo3BS2sKVXLDhXlMxTSriIXvCXjYSYbSahWBG2Z1HWn0Lq2KgfrxduPhXwtAPh9pLGAncK/v4OajIaLovc+1BQjkfoYX83BEL907fNf+YRHrq8QbCKKfiXX0RbGu+8khOAj4uDDYvaI4miK8M+8Avxzi8ZoeX2sew2WGcZBfFUs6rEfG9AqejWj0HO7zpJ8zlGwtGhWkxjhchcAUDTXWYLe8KHJKwIFGf+CdMTFIJ4sneaJ4HENkP2tlj/oY7+2U/6sxvPplAX1ppqX8UExUmkbDqNojyt+kw40eyc0+Ybg3cIzx+6MxpxI0GOd/jxhP+JRcPwO3cC6F9Y/W5VHgcelwMcRNOfC7Iq7TWeT3m8b93oZn858IDNAPoFGJJsvZ6S9r4eenbln3esMg9l/7eONcL4sZkSICI3df4/teDJCfR/i81rZCldwoeXmM9ap8Wa4A5ZYTYbc0RGmtFCsyrnX+goTqwpTHET5vojXE49pQgJt7uG+j1/u8q5m+MFyY0BgljZfe+r4mQqHQWX7tIZiA3cDdwJOiUN8PvFMs/QEiHI4GLgBuQmMetgd43VHeWT6P75UAYWV60HONJvAgGmMYI91oeKKeiIMxxrDQ5/k8qAm8GS0j7qGoM+DMvGfbVeThPdyIMixHw59FncVzgatFOfaR9W+Wz2+Vn7fKax26ofvrhsKfHwCiMMoH3vsc8YF/hxm81xRg6NUZoc0mn2AdbexnXEG4vyHw/LBN9T4Fs6hAZKCphjGwoUhUoYlGqLRdFEBHgbKyRs7LthIUw9ExPZsTJcIzQ/jLM1aWyvpuMfjJw4u8EDhVPr/EJ9P7+1IQiyPONTFD+qbSXBZgLI43+HcuRcyTG2hYR11oROr7YqChKHlhWAMdPoFxlM9d3ViAdf5MhLVzoPHwnXkefqbxbNtiMvYwYQ5TSK73udeTDUZ/KoZF3Nc48N8G7rGwvkHULNf+hwiMk8UrOFYO58FoBPu90LH6fKHiXTHycX2MUOH6AKU1yXjmqBDxob55dFH5oiN9uIaLfTH+Rl9OoZAw0NExFX0hgui5GJiAp6OnTgwVYfSIhOM8SKt28SrNsOs0IwzencdbNsPGbTG9uJyEfPsaubJXfYbEdN6cj2v18bwpU+JiWZ5gzBLzwzbtZfzNC0PHDUEPl2ubYdBilMxQ4+eV6Dz7Bp83FOcsqxKQdfzG/dw8Rtw0dB50kvHMsw1e3CX81OW79tW8GfZrhy8qMMy3BqV4pP4Izou8NTUwzTCo1xcDHl1ruKgYh7IzZoLyQFngnQFFDiN9SmtuBFNONqzzOKjj/odfGBCmMZOzfWIwI2jQ0iMNpfIX30YeauRA1sQYLdPlW98+Mdd3uIQbg9a3Ue5ziFhXT/qev9uwiu4Qz+6bcr0G4LOiDFfl8brXhIxuGeHz+J4LYPTDfEprQYywc70Rdm4iPq7hgghcw7oCzsNZRhh2U0QYOkoQTTW89zkRnukg4HOGEH0IPeYoyko+1VBym0SQBRkEfQ3lFcfrOMyw5kHnstf6jIGJETkhM6fdN+aA1I8WANtUCO7u+4w8UqsY8cXgfpqh6xo5Z20xJyoMlajDlhJBkE3jvj3Es7nYUHCL0cUiUefweMOA74xRKNQZ0/v9lMjSLWgQ5mWGMTzZkFnPxShwW0sReGPrDCFR57MSwjTw9+QwPioWaEPAxhaitMwqyCax5MLu++28OX+0JsCbOMSXCxtKNODpFw0r9En02Ip8BRIvx7CMN/rwGg+Psb79ge8Y6/tjQwF5CvBGdDHHTXKICUm4/x6dZ90TEEIN8rpfDhGwB/k8vnkRQKpRSqsxwCtoicgxHOrDNTSNp52+ez80pkB8hwgGj6fuyaM0KDAf1xyjUnmkUUiwRwyrTTFyGR8zfl8akPfyh437GTiaYbz3BWOPX0eHtwupdttqhHn9YUby4FleZpzXroB8XIdPwL0tQObkM56/aPDjP9Hh8GJouSHYR/jC4mEK7g7jLH+ixPDe9IhUgXemDvPlRBfEMMw+Zazp5oB9bfdFw/aNMJpqxXj7Enqyyud8Rqc5VSDIGB5aQAolVFms9WnsD/uUQ5DV+T9ywBpEy/4pwM08sgClFYQ6HhbiiJM/MhOanmD/QMQmf0eUpxfm+r7vufr7vMM4i77OF0b6kO/eg9b3anTBSIMwxV0+5mr2heFO9oURgqjNCJm0ijLAKBQ4xKdoumIWBy0JOGBH+kIeLREzpMwqvbkxQpujjBD0vwOU+uM+z3xmxDVnoIuBxhr8d2MJoZhpBtj1shho6T2Gos75DJp8SvR6n/J4JWCdTUvZO2cfMUCeg7zeSwyPql2Mo0UF5oTW+vjiNCP6EXT2vygCto8hYF8KiIg8aqzTTAmpRnkRswzD0iv5LxYs+XnDCxkoRlFjhIKdZQwVXk+8ytYweX20z7hfH8FP3pnMRRTlfF3OCobMXh8gQ0zj4xjx6vPd67nA+YbX91NfasHM6wYZw3EK3IgL0HyMND179KQ0FTdIQ2GtNOidKg2+HUaT7WUBzYL1AsRqIpGENWyaaBf5kDjyoV3kg3S6zoeaskuaS6+QZvQ6uacGef67jObhzXkgisyG5ZaIxmvzNdMHbTNHmpn96/teWbcOA4YqH37mlT7opV9J83h9QIPzu33QSr/wvW+GDyfxWrm3hoAG37siGkWnGAABHQLHFbdhenUEiKsHJB2FazjRByX3gjQ39/c1yo6UxtbFvkbpE1VpkE+3G9e7JcZnGnyN8x7GX13A/Z4jyCE9PpCFqwOue6bBS7sMkOdbZJ3r5br1BrTaTqPR+jrhHz8Aw9wIAAYEqaTDONMekHadISMOEfzTXQaguBJkoMY8SCyPGN+9RPirMeAez5Z97zEQb86ygDRyufFcHQICMdH3XOMEsm2h8f2LSuQrD4fVPMdXhLz3Ol9T/QUBDejDRDbca8g+j+7KA4QwxZDVPSIDJvj4dLTw42YfTF5jHsi7fJCMn/cBaIwtZt1qjSKPq8XKGSWx2T+L+7hGLL/xRohAieb9tnhx3SGl+14pcE9M63xHjPDODCMJvdpnHXhhGtOb+JOEf65AVxudL/ffLt7eYYYn9DJ62vLf8tzniBAvJh/NRTf5/gBd7XkMum9ogXhkdRKu8pqPlXi+30GXngd5FLMlFHK2WMMfB/5LvLAVYvkMkuvOMAoaHpU16PRZfub+XIIuvumRe79K7mFkQOl+d0goa3NERa3nFdQauYNVEaG0o3weZ1Ax0RL0fL4fy/1Ol5DR8+J5dMqzTJU1rJf/e1L2fm4J1rYZYumOWc3Yih6Aepjwx8HAH+RcLjXO1FQ5g9vQRSknBzRp5wsbz5NrfltysqcKr2+Vez7UGNOyTlIQPw0okPC3RuR7vj+Kt3WB7O9Z6AIor+hjH/FwRkieptHwJPJ5/5vQTcU3ybUOQoMGvCDPslNC+YehC276GfLn2wGph2Jotnj8n5a0xSfFo/yPyK6hskfj5Fx3SYj0axammx9seE67IjybX6IHqh4lkZofiYe+SHh9uERvDhWv62+yt1HpqoVyRm4QnjxDPOWnZX/2le+cJPveKuHub/j2dFxEBCeopWl9KZ6cp4GPFw2+2YcebUIzLRGtG2Zxv1e8EA85PgrC6hqx5rsEzmhYBEjpb40REXcGeDqTDc+0S6y6OoHWWRLwbF0CO3RDAISX+fquMerljpijKPwe6F0B6Nz+9Z0VE2W7USy0x8RKD7qmh8O4QKyrIEizvmKRN/u8Az+010nynt3CI8fmAVL19ubBCPiiQRI16JZ1vTbGtIUl8t72PN62H9dxlsCO7Q5Ylx55nsfE87AxCmWmMeFiZQGjkhCr+gkfGrwJHbdWPPbjZe0eMtbaD2Tc6MNK9fD+Piie2O6A628Uvj42JPJysax9l2DCjgt5nmHCPyvynLmFYq2PN/igJQZs01jhlVd9kxjMfd0hEZPLInAli3n1F+DiZ3xTO8zvb5G/2xqxgzxLh6zdghjPNUXk47Y897hNMHHPkGe6weCnOSH3nRNZ8IAxHSbo2g9LNKFfwDXOET73ZO+kAK91vvx9dx5M1livPkqpIGt5sli/B4qF5Q3Ue1W8rFURntk4w5rdJRZpW0QOY3/eqJScF3L9WvGEhhqJ8UUBVXK/Fit2HboRcpER5z1OrKJ+YlUuFmtvacRzTTcKNl4vppxVvvPgPOu7WLy7pgKrvwaJ5TRF1n6IWEIt8vyviAW2PiIvOlWsp5HGcNl/SMLdy58dYcTn5/hKx3PiNY40SoxfjPDMjjGQchZEFKkMMzw/z0vaEqOCeH9Z70niOfQRq3uFeJqvWBxqOVLWICff8UyByfJhsgdTjXXcKpGHF4VHuwL4cZOsR4+Rk35YIiSdkh/5s1E08Q75jqFyRpeLNf1KxP1ONnKBW9HtIV0ReaSJss+TJMqyRdZ9ruTv+suZ7I+uYJwbo93HQ4Q5Qs6TN3S5ReTTf4ropaOIKtpp8hotZ6hFol8L5R5sfv8Uo9jFv99hZ+xIeY1Bt2JsF95/UWROqwERN8U4309HyO1GefYjZC8a5PmbZH//E3KuJhrRvqBz0ijeel95xvnFVFYCgUquGuiHwP+Tn5+QxHcLjhz1HjpXQla1InRPDgjrO3JU9ZSrwmcqtCTdkaNqpJm+XOdqtySOnJKrDhpHfPBSR46qkQYF4P21umVx5JRcddBU3gwc+7LbZke9jMwKyE7e2ljtyJFTchmmt+PCNI56N03njTaODRRXIOXIUVVQbRU+zzx0Hxh5JhM4clTt5CF7eD+vdEviqLfS/wdF9rDEFYDT/gAAAABJRU5ErkJggg==" alt="Facta Financeira">
+    <span class="slogan">Paixão em tudo que faz</span>
+    <span class="sp"></span>
+    <div class="per acts-tv">
+      <label for="mes" class="sr" hidden>Mês</label>
+      <select id="mes" aria-label="Mês de referência"></select>
+      <select id="ano" aria-label="Ano de referência"></select>
+      <button class="btn ghost" id="auto" aria-pressed="true" title="Passa pelos critérios a cada 30 segundos quando ninguém mexe na página">Rotação: ligada</button>
+      <button class="btn ghost" id="tv">Modo TV</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 id="titulo">Campeões comerciais</h1>
+    <p class="sub">Os 3 melhores gerentes comerciais, os 3 melhores gestores de negócios e os 3 melhores superintendentes de negócios em cada critério.</p>
+    <nav class="tabs" id="tabs" aria-label="Critérios"></nav>
+  </div>
+</header>
+
+<main>
+  <p class="note" id="status" role="status"></p>
+  <div class="giro" id="giro" hidden><div class="giro-txt"><span id="giro-msg">Passando pelos critérios automaticamente</span><span class="tm"> · mexa na página para parar</span></div><div class="giro-bar"><i id="giro-i"></i></div></div>
+  <section id="palco" aria-live="polite"></section>
+
+  <section class="sec" id="sec-campeoes">
+    <h2>Quadro de campeões</h2>
+    <p class="note" id="quadro-note"></p>
+    <div class="scroll"><table class="stack" id="quadro"></table></div>
+  </section>
+
+  <section class="sec" id="sec-medalhas">
+    <div class="cat-h"><h2>Quadro de medalhas</h2><span class="badge" id="med-per"></span></div>
+    <p class="note">Medalhas acumuladas de janeiro até o mês escolhido: cada mês de cada critério mensal gera um pódio, e o Total Vendas Anual conta uma vez, pelo acumulado até o mês escolhido. <span id="med-nota"></span> Desempate por ouro, depois prata, depois bronze.</p>
+    <div class="seg" id="med-tabs" role="group" aria-label="Cargo"><button data-p="gc" aria-pressed="true">Gerentes comerciais</button><button data-p="reg" aria-pressed="false">Gestores de negócios</button><button data-p="sup" aria-pressed="false">Superintendentes de negócios</button></div>
+    <div class="scroll"><table id="tb-medalhas"></table></div>
+  </section>
+
+  <details id="painel">
+    <summary>Atualizar dados</summary>
+    <p class="note">Inclua o arquivo da planilha (Excel .xls, .xlsx, .xlt ou CSV) ou cole as linhas direto do Excel. Uma linha por gerente comercial por mês, nesta ordem de colunas:<br>
+    <strong>Mês · Gerente comercial · Gerente regional · Superintendente · INSS novo · INSS entrante · INSS Port + Refin · INSS Refin · CLT · SIAPE · Exército · Outros</strong><br>
+    Mês como 11/2026, 2026-11, nov/2026 ou nov.-26. Valores em reais (aceita 1.234.567,89). Se a primeira linha tiver estes títulos, as colunas podem vir em qualquer ordem.</p>
+    <textarea id="cola" placeholder="11/2026	Ana Ribeiro	Renato Farias	Roberto Almeida	820000	310000	540000	260000	450000	380000	150000	120000"></textarea>
+    <div class="acts">
+      <button class="btn az" id="aplicar">Publicar dados colados</button>
+      <label class="btn lt" style="display:inline-flex;align-items:center">Incluir planilha (Excel ou CSV)<input type="file" id="arq" accept=".xls,.xlsx,.xlsm,.xlt,.xltx,.ods,.csv,.txt" hidden></label>
+      <button class="btn lt" id="modelo">Copiar modelo</button>
+      <button class="btn lt" id="exportar">Copiar dados atuais</button>
+      <label class="btn lt" style="display:inline-flex;align-items:center">Incluir equipe (Excel com NOME e CARGO)<input type="file" id="eq-arq" accept=".xls,.xlsx,.xlsm,.xlt,.xltx,.ods,.csv,.txt" hidden></label>
+      <button class="btn lt" id="exemplo">Voltar aos dados de exemplo</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <p class="note" id="eq-info"></p>
+    <p class="note" id="painel-nota">Neste modo os dados colados ficam salvos só neste navegador.</p>
+  </details>
+
+  <details id="fotos-painel" hidden>
+    <summary>Fotos dos colaboradores</summary>
+    <p class="note">A foto fica fixa no cadastro do colaborador e aparece em todos os meses e critérios. O nome precisa ser o mesmo da planilha (maiúsculas e acentos não importam). Use foto de rosto; a página recorta no centro em formato quadrado.</p>
+    <div class="acts">
+      <input class="txt" id="f-busca" type="search" placeholder="Buscar colaborador" aria-label="Buscar colaborador">
+      <input class="txt" id="f-novo" placeholder="Outro nome (ainda fora da planilha)" aria-label="Nome do colaborador">
+      <label class="btn lt" style="display:inline-flex;align-items:center">Incluir foto para este nome<input type="file" accept="image/*" id="f-novo-arq" hidden></label>
+    </div>
+    <p class="msg" id="f-msg" role="status"></p>
+    <div class="fotos" id="f-lista"></div>
+  </details>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CAMPOS = [['inssN','INSS novo'],['inssE','INSS entrante'],['port','INSS Port + Refin'],['refin','INSS Refin'],['clt','CLT'],['siape','SIAPE'],['exer','Exército'],['outros','Outros']];
+const total = r => CAMPOS.reduce((t, [k]) => t + (r[k] || 0), 0);
+const CATS = [
+  {id:'mes',   nome:'Venda Total do Mês',         f:total, anual:false},
+  {id:'inss',  nome:'Venda Mês INSS (Novo)',      f:r => r.inssN, anual:false},
+  {id:'entr',  nome:'Venda Mês INSS (Entrante)',  f:r => r.inssE, anual:false},
+  {id:'port',  nome:'Venda Mês INSS (Port + Refin)', f:r => r.port, anual:false},
+  {id:'refin', nome:'Venda Mês INSS (Refin)',     f:r => r.refin, anual:false},
+  {id:'clt',   nome:'Venda Mês CLT',              f:r => r.clt, anual:false},
+  {id:'siape', nome:'Venda Mês SIAPE',            f:r => r.siape, anual:false},
+  {id:'exer',  nome:'Venda Mês Exército',         f:r => r.exer, anual:false},
+  {id:'anual', nome:'Total Vendas Anual',         f:total, anual:true}
+];
+CATS.forEach(c => c.curto = c.nome);
+const BRL = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const curto = v => v >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' mi' : v >= 1e3 ? 'R$ ' + Math.round(v/1e3).toLocaleString('pt-BR') + ' mil' : BRL(v);
+const chave = n => String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120) || 'sem-nome';
+let registro = {};
+let equipe = null; /* Map chave -> {nome, papel:'gc'|'reg'|'sup', cargo} */
+const PAPEL = {gc:'Gerente comercial', reg:'Gerente regional', sup:'Superintendente'};
+const naEquipe = (n, papel) => !equipe || (equipe.get(chave(n)) || {}).papel === papel;
+const papelDe = c => { c = normT(c); return c.includes('superintend') ? 'sup' : (c.includes('gestor') || c.includes('regional')) ? 'reg' : (c.includes('consultor') || c.includes('comercial')) ? 'gc' : null; };
+const fotoUrl = n => { const r = registro[chave(n)]; return r && /^[\w.-]+$/.test(r.foto || '') ? '/_blob/' + r.foto : ''; };
+const rosto = (n, txt) => { const u = n && fotoUrl(n); return u ? `<img src="${esc(u)}" alt="" loading="lazy">` : esc(txt ?? ini(n || '?')); };
+const ini = n => n.split(/\s+/).filter(Boolean).map(p => p[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+
+/* ---------- dados de exemplo (fictícios) ---------- */
+function exemplo(){
+  const sup = ['Roberto Almeida','Luciana Torres','Fábio Carvalho'];
+  const reg = [['Renato Farias',0],['Cláudia Viana',0],['Paulo Henrique Sá',1],['Márcia Lopes',1],['Sérgio Batista',2],['Vanessa Cunha',2]];
+  const gc = ['Ana Ribeiro','Bruno Tavares','Carla Mendes','Eduardo Lima','Fernanda Rocha','Gustavo Pires','Helena Costa','Igor Nunes','Juliana Prado','Kleber Antunes','Larissa Moura','Marcelo Dias','Natália Freitas','Otávio Barros','Patrícia Gomes','Rafael Souza','Simone Araújo','Thiago Melo'];
+  let s = 2026; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const perfil = gc.map(() => ({b: .85 + rnd() * .5, i: rnd(), c: rnd(), p: rnd()}));
+  const out = [];
+  for (let m = 1; m <= 11; m++) gc.forEach((g, k) => {
+    const [rn, si] = reg[Math.floor(k / 3)], pf = perfil[k], f = pf.b * (.6 + rnd() * .8) * 1e6;
+    out.push({mes:`2026-${String(m).padStart(2,'0')}`, gc:g, reg:rn, sup:sup[si],
+      inssN: Math.round(f * (.35 + pf.i * .4)), inssE: Math.round(f * (.1 + pf.i * .25)),
+      port: Math.round(f * (.05 + rnd() * .4)), refin: Math.round(f * (.03 + rnd() * .3)),
+      clt: Math.round(f * (.05 + pf.c * .7)), siape: Math.round(f * (.03 + pf.p * .7)), exer: Math.round(f * (rnd() < .4 ? rnd() * .5 : 0)), outros: Math.round(f * .1 * rnd())});
+  });
+  return out;
+}
+
+let dados = exemplo(), origem = 'Dados de exemplo, com nomes e valores fictícios', db = null, dono = false;
+const fmtData = iso => { try { return new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}); } catch(e) { return ''; } };
+function limpa(l){ return (Array.isArray(l) ? l : []).filter(r => r && typeof r.mes === 'string' && /^\d{4}-\d{2}$/.test(r.mes) && r.gc).map(r => ({mes:r.mes, gc:String(r.gc), reg:String(r.reg || '—'), sup:String(r.sup || '—'), ...Object.fromEntries(CAMPOS.map(([k]) => [k, +r[k] || 0]))})); }
+function aplicaDocs(docs){
+  const meses = docs.filter(d => d.exists).map(d => d.data());
+  if (!meses.length) { dados = exemplo(); origem = 'Dados de exemplo, com nomes e valores fictícios. O ranking real aparece assim que a primeira planilha for carregada'; }
+  else {
+    dados = meses.flatMap(m => limpa(m.linhas));
+    const ult = meses.map(m => String(m.atualizadoEm || '')).sort().pop();
+    origem = 'Atualizado em ' + fmtData(ult);
+  }
+  periodos(); tudo(); listaFotos();
+}
+/* site hospedado (Netlify): lê dados/indice.json e os arquivos de cada mês */
+const COLS = ['gc','reg','sup','inssN','inssE','port','refin','clt','siape','exer','outros'];
+const deLinha = (a, mes) => { const o = {mes}; COLS.forEach((k, i) => o[k] = a[i] ?? 0); return o; };
+async function carregaSite(){
+  try {
+    const v = '?v=' + Date.now(), get = async u => { const r = await fetch(u + v, {cache:'no-store'}); if (!r.ok) throw new Error(u); return r.json(); };
+    const ind = await get('dados/indice.json');
+    const meses = await Promise.all((ind.meses || []).map(m => get('dados/' + m + '.json')));
+    const acs = await Promise.all((ind.acumulados || []).map(a => get('dados/acumulado-' + a + '.json')));
+    const eq = await get('dados/equipe.json');
+    const acumulado = {}; acs.forEach(a => acumulado[a.ano] = {ate:a.ate, linhas:a.linhas.map(l => deLinha(l, a.ate))});
+    return {atualizadoEm:ind.atualizadoEm, meses:meses.flatMap(m => m.linhas.map(l => deLinha(l, m.mes))), acumulado, equipe:eq.pessoas};
+  } catch(e) { return null; }
+}
+async function conectar(){
+  const c = window.claude;
+  const [d, u, as] = c && c.use ? await Promise.all([c.use('db').catch(() => null), c.use('user').catch(() => null), c.use('assets').catch(() => null)]) : [null, null, null];
+  try { dono = (await u?.isOwner()) ?? false; } catch(e) {}
+  $('#painel').hidden = !dono && !!d;
+  if (!d) {
+    const fx = await carregaSite();
+    if (fx) {
+      $('#painel').hidden = true; $('#fotos-painel').hidden = true;
+      dados = limpa(fx.meses);
+      acumulado = {}; Object.entries(fx.acumulado).forEach(([ano, v]) => { acumulado[ano] = {ate:v.ate, linhas:limpa(v.linhas.map(l => ({...l, mes:v.ate})))}; });
+      equipe = new Map(); fx.equipe.forEach(x => equipe.set(chave(x.nome), {nome:x.nome, papel:x.papel, cargo:x.cargo}));
+      origem = 'Atualizado em ' + fmtData(fx.atualizadoEm);
+      periodos(); tudo(); return;
+    }
+  }
+  if (!d) { try { const j = JSON.parse(localStorage.getItem('facta-ranking-dados') || 'null'); if (j && j.linhas && j.linhas.length) { dados = limpa(j.linhas); origem = 'Dados importados neste navegador em ' + j.quando; periodos(); tudo(); } } catch(e) {} return; }
+  db = d;
+  $('#exemplo').textContent = 'Remover o mês selecionado';
+  $('#painel-nota').textContent = 'Somente você pode alimentar o ranking. Cada mês carregado substitui o mesmo mês já publicado, e todos que abrirem o link veem os números na hora.';
+  const timer = setTimeout(() => { $('#status').textContent = 'Não foi possível buscar os dados agora. Mostrando a última versão disponível.'; }, 10000);
+  db.collection('acumulado').onSnapshot(snap => {
+    acumulado = {}; snap.docs.forEach(x => { if (!x.exists) return; const v = x.data(); if (typeof v.ate === 'string' && /^\d{4}-\d{2}$/.test(v.ate)) acumulado[x.id] = {ate:v.ate, linhas:limpa((v.linhas || []).map(l => ({...l, mes:v.ate})))}; });
+    tudo();
+  }, () => {});
+  db.collection('meses').onSnapshot(snap => { if (!snap.metadata.fromCache) { clearTimeout(timer); $('#status').textContent = ''; } aplicaDocs(snap.docs); },
+    e => { clearTimeout(timer); $('#status').textContent = 'Os dados compartilhados não estão disponíveis nesta visualização.'; });
+  db.doc('config/equipe').onSnapshot(d => {
+    const v = d.exists ? d.data() : null, l = v && Array.isArray(v.pessoas) ? v.pessoas : [];
+    equipe = null;
+    if (l.length) { equipe = new Map(); l.forEach(x => { const p = ['gc','reg','sup'].includes(x.papel) ? x.papel : null; if (p && x.nome) equipe.set(chave(x.nome), {nome:String(x.nome).replace(/\s+/g, ' ').trim(), papel:p, cargo:String(x.cargo || '')}); }); }
+    $('#eq-info').textContent = equipe ? equipeResumo() + (v.atualizadoEm ? ' Atualizada em ' + fmtData(v.atualizadoEm) + '.' : '') : 'Nenhuma equipe cadastrada: todos os nomes da planilha participam.';
+    tudo(); listaFotos();
+  }, () => {});
+  db.collection('pessoas').onSnapshot(snap => {
+    registro = {}; snap.docs.forEach(x => { if (x.exists) { const v = x.data(); registro[x.id] = {nome:String(v.nome || ''), foto:String(v.foto || '')}; } });
+    tudo(); listaFotos();
+  }, () => {});
+  if (dono && as) { assets = as; $('#fotos-painel').hidden = false; listaFotos(); }
+}
+let assets = null;
+function pessoas(){
+  if (equipe) {
+    const ord = {sup:0, reg:1, gc:2};
+    return [...equipe.values()].sort((a, b) => ord[a.papel] - ord[b.papel] || a.nome.localeCompare(b.nome)).map(e => ({nome:e.nome, papeis:new Set([PAPEL[e.papel] + ' · ' + e.cargo])}));
+  }
+  const m = new Map(), add = (n, p) => { if (!n || n === '—') return; const k = chave(n); const o = m.get(k) || {nome:n, papeis:new Set()}; o.papeis.add(p); m.set(k, o); };
+  dados.forEach(r => { add(r.gc, 'Gerente comercial'); add(r.reg, 'Gerente regional'); add(r.sup, 'Superintendente'); });
+  Object.entries(registro).forEach(([k, r]) => { if (!m.has(k)) m.set(k, {nome:r.nome, papeis:new Set(['Fora da planilha atual'])}); });
+  const ordem = p => p.has('Superintendente') ? 0 : p.has('Gerente regional') ? 1 : p.has('Gerente comercial') ? 2 : 3;
+  return [...m.values()].sort((a, b) => ordem(a.papeis) - ordem(b.papeis) || a.nome.localeCompare(b.nome));
+}
+function listaFotos(){
+  if (!assets || $('#fotos-painel').hidden) return;
+  const q = chave($('#f-busca').value || '');
+  const l = pessoas().filter(p => !$('#f-busca').value.trim() || chave(p.nome).includes(q));
+  const com = l.filter(p => fotoUrl(p.nome)).length;
+  $('#f-lista').innerHTML = l.map(p => { const tem = !!fotoUrl(p.nome);
+    return `<div class="fc"><span class="mini">${rosto(p.nome)}</span><div style="flex:1"><div style="font-weight:800">${esc(p.nome)}</div><div class="tm">${esc([...p.papeis].join(' · '))}</div>
+      <div class="bt"><label class="btn lt" style="display:inline-flex;align-items:center">${tem ? 'Trocar foto' : 'Incluir foto'}<input type="file" accept="image/*" hidden data-nome="${esc(p.nome)}"></label>
+      ${tem ? `<button class="btn lk" data-remover="${esc(p.nome)}">Remover</button>` : ''}</div></div></div>`; }).join('') || '<p class="note">Nenhum colaborador encontrado.</p>';
+  $('#f-msg').textContent = $('#f-msg').dataset.fixo || `${com} de ${l.length} colaboradores com foto.`;
+}
+async function quadrado(file){
+  const img = await new Promise((ok, erro) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); erro(new Error('Formato de imagem não suportado. Use JPG ou PNG.')); }; i.src = u; });
+  const t = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 360;
+  cv.getContext('2d').drawImage(img, (img.naturalWidth - t) / 2, (img.naturalHeight - t) / 2, t, t, 0, 0, 360, 360);
+  return new Promise((ok, erro) => cv.toBlob(b => b ? ok(b) : erro(new Error('Não foi possível processar a imagem.')), 'image/jpeg', .86));
+}
+function avisa(t, fixo){ const m = $('#f-msg'); if (fixo) m.dataset.fixo = t; else delete m.dataset.fixo; m.textContent = t; }
+async function enviaFoto(nome, file){
+  nome = String(nome || '').trim(); if (!nome) { avisa('Digite o nome do colaborador.', true); return; }
+  if (!file) return;
+  const k = chave(nome), antigo = registro[k]?.foto;
+  try {
+    avisa('Enviando foto de ' + nome + '…', true);
+    const a = await assets.upload(await quadrado(file));
+    await db.doc('pessoas/' + k).set({nome, foto:a.id, atualizadoEm:new Date().toISOString()});
+    if (antigo && antigo !== a.id) { try { await assets.delete(antigo); } catch(e) {} }
+    avisa('Foto de ' + nome + ' salva no cadastro.', true);
+  } catch(e) { avisa('Não foi possível salvar a foto: ' + (e && e.message || 'erro desconhecido') + '.', true); }
+}
+$('#f-lista').addEventListener('change', e => { const i = e.target.closest('input[data-nome]'); if (i) { enviaFoto(i.dataset.nome, i.files[0]); i.value = ''; } });
+$('#f-lista').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-remover]'); if (!b) return;
+  if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmar remoção'; return; }
+  const nome = b.dataset.remover, k = chave(nome), antigo = registro[k]?.foto;
+  try { await db.doc('pessoas/' + k).delete(); if (antigo) { try { await assets.delete(antigo); } catch(e) {} } avisa('Foto de ' + nome + ' removida.', true); }
+  catch(e) { avisa('Não foi possível remover a foto.', true); }
+});
+$('#f-busca').addEventListener('input', () => { delete $('#f-msg').dataset.fixo; listaFotos(); });
+$('#f-novo-arq').addEventListener('change', e => { enviaFoto($('#f-novo').value, e.target.files[0]); e.target.value = ''; $('#f-novo').value = ''; });
+async function salvar(linhas, acum){
+  if (!db) {
+    dados = linhas; origem = 'Dados importados neste navegador em ' + new Date().toLocaleString('pt-BR');
+    try { localStorage.setItem('facta-ranking-dados', JSON.stringify({linhas, quando:new Date().toLocaleString('pt-BR')})); } catch(e) {}
+    periodos(); tudo(); return;
+  }
+  const porMes = {}; linhas.forEach(r => (porMes[r.mes] = porMes[r.mes] || []).push(r));
+  const agora = new Date().toISOString();
+  for (const m of Object.keys(porMes).sort()) await db.doc('meses/' + m).set({mes:m, linhas:porMes[m], atualizadoEm:agora, fonte:'página'});
+  if (acum) await db.doc('acumulado/' + acum.ano).set({ano:acum.ano, ate:acum.ate, linhas:acum.linhas, atualizadoEm:agora, fonte:'página'});
+}
+
+/* ---------- ranking ---------- */
+let papelMed = 'gc';
+let acumulado = {}; /* ano -> {ate:'AAAA-MM', linhas} vindo da aba Acumulado no Ano */
+function filtra(cat, ano, mes){
+  const ref = `${ano}-${String(mes).padStart(2,'0')}`;
+  const ac = acumulado[String(ano)];
+  if (cat.anual && ac && ac.ate === ref) return ac.linhas;
+  return dados.filter(r => cat.anual ? (r.mes.slice(0,4) === String(ano) && r.mes <= ref) : r.mes === ref);
+}
+function soma(linhas, cat, chave, extra){
+  const m = new Map();
+  for (const r of linhas) { const k = r[chave]; const o = m.get(k) || {nome:k, v:0, info:extra ? extra(r) : ''}; o.v += cat.f(r); m.set(k, o); }
+  return [...m.values()].filter(o => o.v > 0).sort((a, b) => b.v - a.v);
+}
+function lista(cat, ano, mes, papel){
+  if (mes < 1) return [];
+  const l = filtra(cat, ano, mes), ex = {gc:r => r.reg, reg:r => r.sup, sup:null}[papel];
+  return soma(l, cat, papel, ex).filter(o => naEquipe(o.nome, papel));
+}
+function ranking(cat, ano, mes){
+  const l = filtra(cat, ano, mes);
+  return {
+    gc:  soma(l, cat, 'gc',  r => r.reg).filter(o => naEquipe(o.nome, 'gc')).slice(0, 3),
+    reg: soma(l, cat, 'reg', r => r.sup).filter(o => naEquipe(o.nome, 'reg')).slice(0, 3),
+    sup: soma(l, cat, 'sup').filter(o => naEquipe(o.nome, 'sup')).slice(0, 3)
+  };
+}
+
+/* ---------- desenho ---------- */
+let atual = 'mes';
+const TROF = [['#E5B22F','#B8890F','Ouro'],['#C3CDD6','#8E9AA5','Prata'],['#D08C4F','#9C5F2B','Bronze']];
+const trofeu = i => { const [c, d, t] = TROF[i]; return `<svg class="trophy" width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Troféu de ${t}"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="${c}"/><path d="M18 12H8v4a10 10 0 0 0 10 10M46 12h10v4a10 10 0 0 1-10 10" fill="none" stroke="${d}" stroke-width="4"/><path d="M28 36h8v10h-8z" fill="${d}"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#0081CA"/><path d="M24 12h6v12a6 6 0 0 1-6-6z" fill="#fff" opacity=".4"/></svg>`; };
+
+function periodoTxt(cat, ano, mes){ return cat.anual ? `Acumulado de janeiro a ${MESES[mes-1].toLowerCase()} de ${ano}` : `${MESES[mes-1]} de ${ano}`; }
+
+function palco(){
+  const med = atual === 'medalhas';
+  document.body.classList.toggle('v-med', med);
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.id === atual));
+  if (med) { $('#titulo').textContent = 'Quadro de medalhas'; return; }
+  const cat = CATS.find(c => c.id === atual), ano = +$('#ano').value, mes = +$('#mes').value;
+  const r = ranking(cat, ano, mes);
+  const todos = lista(cat, ano, mes, 'gc'), antes = new Map(lista(cat, ano, mes - 1, 'gc').map((o, k) => [o.nome, k]));
+  const mov = (nome, k) => { if (!antes.size) return ''; const a = antes.get(nome);
+    if (a === undefined) return '<span class="mov novo" title="Não pontuou no mês anterior">novo</span>';
+    const d = a - k; return d > 0 ? `<span class="mov up" title="Subiu ${d} posição(ões) em relação ao mês anterior">▲ ${d}</span>` : d < 0 ? `<span class="mov down" title="Caiu ${-d} posição(ões) em relação ao mês anterior">▼ ${-d}</span>` : '<span class="mov eq" title="Mesma posição do mês anterior">=</span>'; };
+  const coroa = '<svg class="coroa" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 8 8l14 14L32 4l10 18L56 8l4 26z" fill="#F5C542" stroke="#B8890F" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="4" fill="#F5C542"/><circle cx="32" cy="4" r="4" fill="#F5C542"/><circle cx="56" cy="8" r="4" fill="#F5C542"/><rect x="4" y="32" width="56" height="6" rx="2" fill="#E0A82E"/></svg>';
+  const pod = [0,1,2].map(i => { const g = r.gc[i];
+    return `<div class="p p${i+1} ${g ? '' : 'vazio'}">${i === 0 && g ? coroa : ''}<div class="av">${g ? rosto(g.nome) : '?'}<b>${i+1}</b></div>
+      <div class="nm">${g ? esc(g.nome) : 'Sem colocado'}</div><div class="tm">${g ? 'Regional ' + esc(g.info) : '&nbsp;'} ${g ? mov(g.nome, i) : ''}</div>
+      <div class="val cnt" data-v="${g ? g.v : 0}" title="${g ? esc(BRL(g.v)) : ''}">${g ? esc(curto(g.v)) : '—'}</div><div class="step"><span>${i+1}º</span></div></div>`; }).join('');
+  const terceiro = todos[2] ? todos[2].v : 0;
+  const seq = todos.slice(3, 8).map((o, k) => `<li><span class="sq-pos">${k+4}º</span><span class="mini">${rosto(o.nome)}</span><span class="sq-n"><strong>${esc(o.nome)}</strong><span class="tm">Regional ${esc(o.info)}</span></span>
+      <span class="sq-v"><strong title="${esc(BRL(o.v))}">${esc(curto(o.v))}</strong><span class="tm">faltam ${esc(curto(Math.max(0, terceiro - o.v)))} p/ o pódio</span></span>${mov(o.nome, k + 3)}</li>`).join('');
+  /* indicadores */
+  const lid = todos[0] && todos[1] && todos[1].v ? (todos[0].v - todos[1].v) / todos[1].v * 100 : null;
+  /* liderança: meses seguidos em 1º até o mês escolhido + total de meses em 1º no ano */
+  let seguidos = 0, noAno = 0, desde = mes; const mesesLid = [];
+  if (todos[0]) {
+    const lider = todos[0].nome; let corrente = true;
+    for (let mm = mes; mm >= 1; mm--) {
+      const l1 = mm === mes ? todos[0] : lista(cat, ano, mm, 'gc')[0];
+      const eh = !!l1 && l1.nome === lider;
+      if (eh) { noAno++; mesesLid.unshift(MESES[mm-1].slice(0,3).toLowerCase()); }
+      if (corrente && eh) { seguidos++; desde = mm; } else corrente = false;
+    }
+  }
+  const pct = v => (v > 0 ? '+' : '') + v.toLocaleString('pt-BR', {maximumFractionDigits:1}) + '%';
+  const kpis = `<div class="kpis">
+      <div class="kpi"><span class="k-l">Gerentes pontuando</span><span class="k-v">${todos.length}</span><span class="k-d">no critério e período</span></div>
+      ${seguidos >= 2 ? `<div class="kpi"><span class="k-l">Líder há</span><span class="k-v">${seguidos} meses</span><span class="k-d">seguidos em 1º, desde ${MESES[desde-1].toLowerCase()}</span></div>` : ''}
+      ${noAno ? `<div class="kpi" title="Meses em 1º: ${esc(mesesLid.join(', '))}"><span class="k-l">Vezes líder</span><span class="k-v">${noAno}${noAno > 1 ? ' vezes' : ' vez'}</span><span class="k-d">em 1º neste critério em ${ano}: ${esc(mesesLid.join(', '))}</span></div>` : ''}
+      <div class="kpi"><span class="k-l">Vantagem do líder</span><span class="k-v">${lid === null ? '—' : esc(pct(lid))}</span><span class="k-d">${todos[1] ? 'sobre o 2º colocado' : ''}</span></div>
+    </div>`;
+  const dupla = (lista, sub) => { const topo = lista[0] ? lista[0].v : 1;
+    return [0,1,2].map(i => { const g = lista[i], c = ['var(--ouro)','var(--prata)','var(--bronze)'][i];
+      return `<div class="hl ${g ? '' : 'vazio'}" style="--c:${c}"><div class="av">${g ? rosto(g.nome) : '?'}<b>${i+1}</b></div>
+        <div class="hl-t"><div class="hl-n">${g ? esc(g.nome) : 'Sem colocado'}</div>${sub && g && g.info ? `<div class="tm">${sub} ${esc(g.info)}</div>` : ''}
+        <div class="hl-v cnt" data-v="${g ? g.v : 0}" title="${g ? esc(BRL(g.v)) : ''}">${g ? esc(curto(g.v)) : '—'}</div><div class="meter"><i style="width:${g ? (g.v/topo*100).toFixed(1) : 0}%"></i></div></div>${g ? trofeu(i) : ''}</div>`; }).join(''); };
+  $('#palco').innerHTML = `
+    <div class="arena">
+      <div class="ar-head"><div><div class="cat-h"><h2>${esc(cat.nome)}</h2><span class="badge">${esc(periodoTxt(cat, ano, mes))}</span></div>
+        <p class="note">Top 3 gerentes comerciais. ${esc(origem)}.</p></div>${kpis}</div>
+      <div class="pod fx">${pod}</div>
+      ${seq ? `<div class="seqbox"><h3>Na cola do pódio</h3><ol class="seq">${seq}</ol></div>` : ''}
+    </div>
+    <div class="duo">
+      <div class="card"><h3>Top 3 gestores de negócios</h3>${dupla(r.reg, 'Superintendência')}</div>
+      <div class="card"><h3>Top 3 superintendentes de negócios</h3>${dupla(r.sup, '')}</div>
+    </div>
+    <p class="note" style="margin-top:12px">Gestores e superintendentes são classificados pela soma da produção das suas equipes. Setas comparam a posição com o mês anterior.</p>`;
+  contar();
+  document.querySelectorAll('#quadro tbody tr').forEach(t => t.classList.toggle('atual', t.dataset.id === atual));
+  $('#titulo').textContent = 'Campeões · ' + cat.curto;
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.id === atual));
+  const at = document.querySelector('#tabs a[aria-current=true]'); if (at && at.parentElement.scrollWidth > at.parentElement.clientWidth) at.parentElement.scrollLeft = at.offsetLeft - at.parentElement.offsetLeft - 16;
+}
+
+function quadros(){
+  const ano = +$('#ano').value, mes = +$('#mes').value;
+  const nome = g => g ? `${esc(g.nome)}<br><span class="tm">${esc(curto(g.v))}</span>` : '—';
+  const rs = CATS.map(c => [c, ranking(c, ano, mes)]);
+  $('#quadro-note').textContent = `${MESES[mes-1]} de ${ano}. O Total Vendas Anual soma de janeiro até o mês escolhido.`;
+  $('#quadro').innerHTML = `<thead><tr><th>Critério</th><th>1º comercial</th><th>2º comercial</th><th>3º comercial</th><th>1º gestor</th><th>2º gestor</th><th>3º gestor</th><th>1º superintendente</th><th>2º superintendente</th><th>3º superintendente</th></tr></thead><tbody>` +
+    rs.map(([c, r]) => `<tr data-id="${c.id}" class="${c.id === atual ? 'atual' : ''}"><td><strong>${esc(c.nome)}</strong></td><td>${nome(r.gc[0])}</td><td>${nome(r.gc[1])}</td><td>${nome(r.gc[2])}</td><td>${nome(r.reg[0])}</td><td>${nome(r.reg[1])}</td><td>${nome(r.reg[2])}</td><td>${nome(r.sup[0])}</td><td>${nome(r.sup[1])}</td><td>${nome(r.sup[2])}</td></tr>`).join('') + '</tbody>';
+  /* medalhas acumuladas: cada mês (jan até o mês escolhido) de cada critério mensal + o anual uma vez */
+  const ABR = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const rks = [];
+  for (let mm = 1; mm <= mes; mm++) CATS.filter(c => !c.anual).forEach(c => rks.push([c, ABR[mm-1], mm === mes ? rs.find(([x]) => x === c)[1] : ranking(c, ano, mm)]));
+  CATS.filter(c => c.anual).forEach(c => rks.push([c, 'acum. ' + ABR[mes-1], rs.find(([x]) => x === c)[1]]));
+  const QM = {gc:{rot:'Gerente comercial', sub:'Regional', n:3}, reg:{rot:'Gestor de negócios', sub:'Superintendência', n:3}, sup:{rot:'Superintendente de negócios', sub:'', n:3}};
+  const q = QM[papelMed], md = new Map();
+  rks.forEach(([c, rot, r]) => r[papelMed].forEach((g, i) => { const o = md.get(g.nome) || {nome:g.nome, info:g.info || '', m:[0,0,0], det:[new Map(), new Map(), new Map()]}; o.m[i]++;
+    const l = o.det[i].get(c.nome) || []; l.push(rot); o.det[i].set(c.nome, l); md.set(g.nome, o); }));
+  const TIPO = ['Ouro','Prata','Bronze'];
+  const dica = (o, k) => o.m[k] ? TIPO[k] + ' — ' + o.m[k] + (o.m[k] > 1 ? ' medalhas' : ' medalha') + '\n' + [...o.det[k]].map(([c, l]) => '• ' + c + ': ' + l.join(', ')).join('\n') : 'Nenhuma medalha de ' + TIPO[k].toLowerCase();
+  const lista = [...md.values()].sort((a, b) => b.m[0]-a.m[0] || b.m[1]-a.m[1] || b.m[2]-a.m[2] || a.nome.localeCompare(b.nome));
+  const ch = (n, c, tip) => `<span class="medn" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="med" style="--c:${c}"></span>${n}</span>`;
+  const cols = 4 + (q.sub ? 1 : 0) + q.n;
+  $('#tb-medalhas').innerHTML = `<thead><tr><th>Posição</th><th>${q.rot}</th>${q.sub ? `<th>${q.sub}</th>` : ''}<th class="n">Ouro</th><th class="n">Prata</th>${q.n > 2 ? '<th class="n">Bronze</th>' : ''}<th class="n">Total</th></tr></thead><tbody>` +
+    (lista.length ? lista.map((o, i) => `<tr class="${i < 3 ? 'lider l' + (i+1) : ''}"><td><span class="pos">${i+1}º</span></td><td><span class="pess"><span class="mini">${rosto(o.nome)}</span><span><strong>${esc(o.nome)}</strong></span></span></td>${q.sub ? `<td class="sub">${esc(o.info)}</td>` : ''}<td class="n">${ch(o.m[0],'var(--ouro)',dica(o,0))}</td><td class="n">${ch(o.m[1],'var(--prata)',dica(o,1))}</td>${q.n > 2 ? `<td class="n">${ch(o.m[2],'var(--bronze)',dica(o,2))}</td>` : ''}<td class="n tot"><strong>${o.m[0]+o.m[1]+o.m[2]}</strong></td></tr>`).join('')
+      : `<tr><td colspan="${cols}">Sem dados para este período.</td></tr>`) + '</tbody>';
+  document.querySelectorAll('#med-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === papelMed));
+  $('#med-per').textContent = `Janeiro a ${MESES[mes-1].toLowerCase()} de ${ano}`;
+  $('#med-nota').textContent = 'Cada pódio distribui ouro, prata e bronze aos 3 primeiros do cargo.';
+}
+
+function periodos(){
+  const meses = [...new Set(dados.map(r => r.mes))].sort();
+  const anos = [...new Set(meses.map(m => m.slice(0,4)))];
+  const ultimo = meses[meses.length - 1] || '2026-01';
+  const anoSel = anos.includes($('#ano').value) ? $('#ano').value : ultimo.slice(0,4);
+  $('#ano').innerHTML = anos.map(a => `<option ${a === anoSel ? 'selected' : ''}>${esc(a)}</option>`).join('');
+  const comDados = meses.filter(m => m.startsWith(anoSel)).map(m => +m.slice(5));
+  const ateMes = comDados.length ? Math.max(...comDados) : 1;
+  const mesesAno = Array.from({length: ateMes}, (_, i) => i + 1); /* de janeiro até o último mês com dados */
+  const mesSel = mesesAno.includes(+$('#mes').value) ? +$('#mes').value : mesesAno[mesesAno.length - 1];
+  $('#mes').innerHTML = mesesAno.map(m => `<option value="${m}" ${m === mesSel ? 'selected' : ''}>${MESES[m-1]}${comDados.includes(m) ? '' : ' (sem dados)'}</option>`).join('');
+}
+function contar(){
+  const els = document.querySelectorAll('#palco .cnt[data-v]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now(), dur = 900;
+  const passo = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    els.forEach(el => { const v = +el.dataset.v; if (v > 0) el.textContent = curto(v * e); }); if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+function tudo(){ palco(); quadros(); }
+
+/* ---------- importação ---------- */
+function num(t){
+  if (typeof t === 'number') return isFinite(t) ? t : NaN;
+  t = String(t ?? '').replace(/R\$|\s| /g, '');
+  if (!t || t === '-') return 0;
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const v = parseFloat(t); return isNaN(v) ? NaN : v;
+}
+const MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ENG3 = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function mesDe(t){
+  if (t instanceof Date && !isNaN(t)) return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`;
+  if (typeof t === 'number' && t > 20000 && t < 80000) { const d = new Date(Math.round((t - 25569) * 864e5)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`; }
+  t = String(t ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const ano = a => a.length === 2 ? '20' + a : a;
+  let m = t.match(/^(\d{4})[-\/.](\d{1,2})(?:[-\/.]\d{1,2})?(?:[ t].*)?$/); if (m) return `${m[1]}-${m[2].padStart(2,'0')}`;
+  m = t.match(/^(\d{1,2})[-\/.](\d{4}|\d{2})$/); if (m && +m[1] >= 1 && +m[1] <= 12) return `${ano(m[2])}-${m[1].padStart(2,'0')}`;
+  m = t.match(/^\d{1,2}[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/); if (m) return `${ano(m[2])}-${m[1].padStart(2,'0')}`;
+  m = t.match(/^([a-z]{3})[a-z]*\.?[\s\/\-.]*(?:de\s+)?(\d{4}|\d{2})$/);
+  if (m) { let i = MES3.indexOf(m[1]); if (i < 0) i = ENG3.indexOf(m[1]); if (i >= 0) return `${ano(m[2])}-${String(i+1).padStart(2,'0')}`; }
+  return null;
+}
+const normT = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const SINON = {mes:['mes','competencia','mesref','mesreferencia','periodo','data'], gc:['gerentecomercial','gerentecomerical','comercial','gc'], reg:['gerenteregional','regional','gr'], sup:['superintendente','superintendencia','sup'],
+  inssN:['inssnovo'], inssE:['inssentrante','entrante'], port:['inssportrefin','portrefin','inssportabilidaderefin','portabilidaderefin','inssportabilidade'], refin:['inssrefin','refin'],
+  clt:['clt','creditodotrabalhador'], siape:['siape'], exer:['exercito','convenioespecial','especial','exercitoconvenioespecial','convenioespecialexercito'], outros:['outros','outro']};
+function processa(rows){
+  rows = rows.filter(r => r && r.some(c => String(c ?? '').trim() !== ''));
+  if (!rows.length) throw new Error('Nada para importar.');
+  const cab = rows[0].map(normT), pos = {};
+  for (const [k, ns] of Object.entries(SINON)) { const i = cab.findIndex(c => ns.includes(c)); if (i >= 0) pos[k] = i; }
+  const temCab = ['mes','gc','reg','sup'].every(k => k in pos);
+  const ordem = ['mes','gc','reg','sup', ...CAMPOS.map(([k]) => k)];
+  const col = k => temCab ? pos[k] : ordem.indexOf(k);
+  const out = [], erros = [];
+  rows.forEach((c, i) => {
+    if (i === 0 && temCab) return;
+    const mes = mesDe(c[col('mes')]);
+    const txt = k => String(c[col(k)] ?? '').replace(/\s+/g, ' ').trim();
+    if (!mes) { if (!(i === 0)) erros.push(i + 1); return; }
+    const vals = CAMPOS.map(([k]) => col(k) === undefined || col(k) < 0 ? 0 : num(c[col(k)]));
+    if (!txt('gc') || vals.some(isNaN)) { erros.push(i + 1); return; }
+    if (/^total/.test(normT(txt('gc')))) return;
+    out.push({mes, gc:txt('gc'), reg:txt('reg') || '—', sup:txt('sup') || '—', ...Object.fromEntries(CAMPOS.map(([k], n) => [k, Math.round(vals[n] * 100) / 100]))});
+  });
+  if (!out.length) throw new Error('Nenhuma linha válida. Confira se a primeira linha tem os títulos Mês, Gerente comercial, Gerente regional e Superintendente.');
+  const faltam = temCab ? CAMPOS.filter(([k]) => !(k in pos)).map(([, n]) => n) : [];
+  return {out, erros, faltam};
+}
+function ler(txt){
+  const linhas = txt.split(/\r?\n/);
+  const l0 = linhas.find(l => l.trim()) || '';
+  const sep = l0.includes('\t') ? '\t' : l0.includes(';') ? ';' : ',';
+  return processa(linhas.map(l => l.split(sep).map(x => x.replace(/^"|"$/g, '').trim())));
+}
+let xlsxLib = null;
+function carregaXlsx(){
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return xlsxLib = xlsxLib || new Promise((ok, erro) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    sc.onload = () => window.XLSX ? ok(window.XLSX) : erro(new Error('Leitor de Excel indisponível.')); sc.onerror = () => { xlsxLib = null; erro(new Error('Não foi possível carregar o leitor de Excel. Verifique a conexão.')); }; document.head.appendChild(sc); });
+}
+async function lerArquivo(f){
+  if (/\.(csv|txt|tsv)$/i.test(f.name)) return ler(await f.text());
+  const X = await carregaXlsx();
+  const wb = X.read(await f.arrayBuffer(), {type:'array', cellDates:true});
+  const abas = wb.SheetNames.map(n => X.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:''}));
+  const ok = abas.find(r => { const c = (r[0] || []).map(normT); return c.some(x => SINON.mes.includes(x)) && c.some(x => SINON.gc.includes(x)); }) || abas[0] || [];
+  const res = processa(ok);
+  const ac = abas.find(r => r !== ok && /\sa\s/i.test(String((r[0] || [])[0] || '')) && (r[0] || []).map(normT).some(x => SINON.gc.includes(x)));
+  if (ac) {
+    const fim = String(ac[0][0]).split(/\sa\s/i).pop().trim(), ate = mesDe(fim);
+    if (ate) { const rows = ac.map((r, i) => i === 0 ? ['Mês', ...r.slice(1)] : [fim, ...r.slice(1)]); const p = processa(rows); res.acum = {ano:ate.slice(0,4), ate, linhas:p.out}; }
+  }
+  return res;
+}
+function equipeResumo(){
+  const c = {gc:0, reg:0, sup:0}; equipe.forEach(e => c[e.papel]++);
+  return `Equipe cadastrada: ${c.gc} gerentes comerciais, ${c.reg} gerentes regionais e ${c.sup} superintendentes. Só eles aparecem no ranking e nas fotos.`;
+}
+async function importarEquipe(f){
+  try {
+    $('#msg').textContent = 'Lendo equipe…';
+    let rows;
+    if (/\.(csv|txt|tsv)$/i.test(f.name)) { const t = await f.text(), l0 = t.split(/\r?\n/)[0] || '', sep = l0.includes('\t') ? '\t' : l0.includes(';') ? ';' : ','; rows = t.split(/\r?\n/).map(l => l.split(sep)); }
+    else { const X = await carregaXlsx(), wb = X.read(await f.arrayBuffer(), {type:'array'}); rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:false, defval:''}); }
+    const cab = (rows[0] || []).map(normT), iN = cab.findIndex(c => c === 'nome' || c === 'colaborador'), iC = cab.findIndex(c => c === 'cargo' || c === 'funcao');
+    if (iN < 0 || iC < 0) throw new Error('A primeira linha precisa ter as colunas NOME e CARGO.');
+    const pessoas = [], semCargo = [], vistos = new Set();
+    rows.slice(1).forEach(r => { const nome = String(r[iN] ?? '').replace(/\s+/g, ' ').trim(), cargo = String(r[iC] ?? '').replace(/\s+/g, ' ').trim(); if (!nome) return;
+      const papel = papelDe(cargo); if (!papel) { semCargo.push(nome); return; } if (vistos.has(chave(nome))) return; vistos.add(chave(nome)); pessoas.push({nome, cargo, papel}); });
+    if (!pessoas.length) throw new Error('Nenhum colaborador com cargo reconhecido (Consultor, Gestor ou Superintendente).');
+    if (!db) throw new Error('A equipe só pode ser salva na página publicada.');
+    await db.doc('config/equipe').set({pessoas, atualizadoEm:new Date().toISOString()});
+    $('#msg').textContent = `Equipe salva: ${pessoas.length} colaboradores.` + (semCargo.length ? ` Sem cargo reconhecido, ficaram de fora: ${semCargo.join(', ')}.` : '');
+  } catch(e) { $('#msg').textContent = (e && e.message) || 'Não foi possível ler a equipe.'; }
+}
+function importar(fonte){
+  const p = typeof fonte === 'string' ? Promise.resolve().then(() => ler(fonte)) : lerArquivo(fonte);
+  $('#msg').textContent = 'Lendo planilha…';
+  p.then(({out, erros, faltam, acum}) => {
+    $('#msg').textContent = 'Publicando…';
+    return salvar(out, acum).then(() => {
+      const meses = [...new Set(out.map(x => x.mes))].sort().map(m => m.slice(5) + '/' + m.slice(0,4));
+      $('#msg').textContent = `${out.length} linhas publicadas (${meses.join(', ')}).` + (erros.length ? ` Linhas ignoradas: ${erros.slice(0,10).join(', ')}${erros.length > 10 ? '…' : ''}.` : '') + (faltam.length ? ` Colunas ausentes, consideradas zero: ${faltam.join(', ')}.` : '') + (acum ? ` Acumulado do ano até ${acum.ate.slice(5)}/${acum.ate.slice(0,4)}: ${acum.linhas.length} linhas.` : '');
+    });
+  }).catch(e => { $('#msg').textContent = (e && e.message) || 'Não foi possível ler a planilha.'; });
+}
+async function copiar(t, ok){ try { await navigator.clipboard.writeText(t); $('#msg').textContent = ok; } catch(e) { $('#cola').value = t; $('#msg').textContent = 'Não foi possível copiar. O conteúdo foi colocado na caixa acima.'; } }
+const CAB = ['Mês','Gerente comercial','Gerente regional','Superintendente', ...CAMPOS.map(([, n]) => n)].join('\t');
+const linhaTxt = r => [r.mes.slice(5) + '/' + r.mes.slice(0,4), r.gc, r.reg, r.sup, ...CAMPOS.map(([k]) => r[k])].join('\t');
+
+/* ---------- eventos ---------- */
+const VISTAS = [...CATS.map(c => c.id), 'medalhas'];
+$('#tabs').innerHTML = CATS.map(c => `<a href="#${c.id}" data-id="${c.id}">${esc(c.curto)}</a>`).join('') + '<a href="#medalhas" data-id="medalhas">Quadro de medalhas</a>';
+function rota(){ const h = location.hash.slice(1); atual = VISTAS.includes(h) ? h : 'mes'; palco(); }
+window.addEventListener('hashchange', rota);
+$('#ano').addEventListener('change', () => { periodos(); tudo(); });
+$('#mes').addEventListener('change', tudo);
+$('#med-tabs').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; papelMed = b.dataset.p; quadros(); });
+$('#aplicar').addEventListener('click', () => importar($('#cola').value));
+$('#eq-arq').addEventListener('change', e => { const f = e.target.files[0]; if (f) importarEquipe(f); e.target.value = ''; });
+$('#arq').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; importar(f); e.target.value = ''; });
+$('#modelo').addEventListener('click', () => copiar(CAB + '\n11/2026\tAna Ribeiro\tRenato Farias\tRoberto Almeida\t820000\t310000\t540000\t260000\t450000\t380000\t150000\t120000', 'Modelo copiado. Cole no Excel e preencha.'));
+$('#exportar').addEventListener('click', () => copiar(CAB + '\n' + dados.map(linhaTxt).join('\n'), 'Dados copiados. Cole no Excel.'));
+$('#exemplo').addEventListener('click', async () => {
+  if (db) { const m = `${$('#ano').value}-${String($('#mes').value).padStart(2,'0')}`;
+    if ($('#exemplo').dataset.ok !== m) { $('#exemplo').dataset.ok = m; $('#exemplo').textContent = 'Confirmar remoção de ' + m.slice(5) + '/' + m.slice(0,4); return; }
+    delete $('#exemplo').dataset.ok; $('#exemplo').textContent = 'Remover o mês selecionado';
+    try { await db.doc('meses/' + m).delete(); $('#msg').textContent = 'Mês removido.'; } catch(e) { $('#msg').textContent = 'Não foi possível remover o mês.'; } return; }
+  try { localStorage.removeItem('facta-ranking-dados'); } catch(e) {} dados = exemplo(); origem = 'Dados de exemplo, com nomes e valores fictícios'; periodos(); tudo(); $('#msg').textContent = 'Dados de exemplo restaurados.'; });
+
+/* ---------- rotação automática quando ociosa ---------- */
+const INTERVALO = 30000;
+let autoLigado = true, girando = false, modoTV = false, relogio = null;
+try { autoLigado = localStorage.getItem('facta-ranking-auto') !== 'off'; } catch(e) {}
+function proximo(){ const i = VISTAS.indexOf(atual); location.hash = VISTAS[(i + 1) % VISTAS.length]; if (window.scrollY > 0) window.scrollTo({top:0, behavior:'smooth'}); }
+function barra(){ const b = $('#giro-i'); b.classList.remove('anda'); void b.offsetWidth; b.style.setProperty('--dur', INTERVALO + 'ms'); b.classList.add('anda'); }
+function mostraGiro(){ $('#giro').hidden = !(girando || modoTV); $('#giro-msg').textContent = modoTV ? 'Modo TV: trocando de critério a cada 30 segundos' : 'Passando pelos critérios automaticamente'; document.querySelector('#giro .tm').hidden = modoTV; if (!$('#giro').hidden) barra(); }
+function agenda(){
+  clearTimeout(relogio);
+  if (!autoLigado && !modoTV) return;
+  relogio = setTimeout(() => { girando = true; proximo(); mostraGiro(); agenda(); }, INTERVALO);
+}
+let ultimoMov = 0;
+function atividade(e){
+  if (modoTV) return;
+  if (e.type === 'pointermove') { const t = Date.now(); if (t - ultimoMov < 400) return; ultimoMov = t; }
+  if (girando) { girando = false; mostraGiro(); }
+  agenda();
+}
+['pointerdown','pointermove','keydown','wheel','touchstart','input'].forEach(ev => document.addEventListener(ev, atividade, {passive:true}));
+function pintaAuto(){ $('#auto').textContent = 'Rotação: ' + (autoLigado ? 'ligada' : 'desligada'); $('#auto').setAttribute('aria-pressed', autoLigado); }
+$('#auto').addEventListener('click', () => {
+  autoLigado = !autoLigado; try { localStorage.setItem('facta-ranking-auto', autoLigado ? 'on' : 'off'); } catch(e) {}
+  pintaAuto(); girando = false; mostraGiro(); agenda();
+});
+pintaAuto();
+$('#tv').addEventListener('click', async () => {
+  if (modoTV) { modoTV = false; document.body.classList.remove('tv'); $('#tv').textContent = 'Modo TV'; mostraGiro(); agenda(); try { if (document.fullscreenElement) await document.exitFullscreen(); } catch(e) {} return; }
+  try { await document.documentElement.requestFullscreen(); } catch(e) {}
+  modoTV = true; girando = false; document.body.classList.add('tv'); $('#tv').textContent = 'Sair do modo TV'; window.scrollTo({top:0});
+  mostraGiro(); agenda();
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && modoTV) $('#tv').click(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (girando || modoTV)) barra(); });
+agenda();
+
+periodos(); rota(); quadros(); conectar();
+}
+</script>
+</body>
+</html>
