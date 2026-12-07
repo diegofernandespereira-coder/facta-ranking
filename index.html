@@ -279,7 +279,7 @@ const CATS = [
 CATS.forEach(c => c.curto = c.nome);
 const BRL = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const curto = v => v >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' mi' : v >= 1e3 ? 'R$ ' + Math.round(v/1e3).toLocaleString('pt-BR') + ' mil' : BRL(v);
-const chave = n => String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120) || 'sem-nome';
+const chave = n => String(n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120) || 'sem-nome';
 let registro = {};
 let equipe = null; /* Map chave -> {nome, papel:'gc'|'reg'|'sup', cargo} */
 const PAPEL = {gc:'Gerente comercial', reg:'Gerente regional', sup:'Superintendente'};
@@ -565,16 +565,17 @@ function quadros(){
   $('#med-nota').textContent = 'Cada pódio distribui ouro, prata e bronze aos 3 primeiros do cargo.';
 }
 
+let escolheu = false; /* só mantém mês/ano quando a pessoa escolheu; senão abre no último mês com dados */
 function periodos(){
   const meses = [...new Set(dados.map(r => r.mes))].sort();
   const anos = [...new Set(meses.map(m => m.slice(0,4)))];
   const ultimo = meses[meses.length - 1] || '2026-01';
-  const anoSel = anos.includes($('#ano').value) ? $('#ano').value : ultimo.slice(0,4);
+  const anoSel = escolheu && anos.includes($('#ano').value) ? $('#ano').value : ultimo.slice(0,4);
   $('#ano').innerHTML = anos.map(a => `<option ${a === anoSel ? 'selected' : ''}>${esc(a)}</option>`).join('');
   const comDados = meses.filter(m => m.startsWith(anoSel)).map(m => +m.slice(5));
   const ateMes = comDados.length ? Math.max(...comDados) : 1;
   const mesesAno = Array.from({length: ateMes}, (_, i) => i + 1); /* de janeiro até o último mês com dados */
-  const mesSel = mesesAno.includes(+$('#mes').value) ? +$('#mes').value : mesesAno[mesesAno.length - 1];
+  const mesSel = escolheu && mesesAno.includes(+$('#mes').value) ? +$('#mes').value : mesesAno[mesesAno.length - 1];
   $('#mes').innerHTML = mesesAno.map(m => `<option value="${m}" ${m === mesSel ? 'selected' : ''}>${MESES[m-1]}${comDados.includes(m) ? '' : ' (sem dados)'}</option>`).join('');
 }
 function contar(){
@@ -704,8 +705,8 @@ const VISTAS = [...CATS.map(c => c.id), 'medalhas'];
 $('#tabs').innerHTML = CATS.map(c => `<a href="#${c.id}" data-id="${c.id}">${esc(c.curto)}</a>`).join('') + '<a href="#medalhas" data-id="medalhas">Quadro de medalhas</a>';
 function rota(){ const h = location.hash.slice(1); atual = VISTAS.includes(h) ? h : 'mes'; palco(); }
 window.addEventListener('hashchange', rota);
-$('#ano').addEventListener('change', () => { periodos(); tudo(); });
-$('#mes').addEventListener('change', tudo);
+$('#ano').addEventListener('change', () => { escolheu = true; periodos(); tudo(); });
+$('#mes').addEventListener('change', () => { escolheu = true; tudo(); });
 $('#med-tabs').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; papelMed = b.dataset.p; quadros(); });
 $('#aplicar').addEventListener('click', () => importar($('#cola').value));
 $('#eq-arq').addEventListener('change', e => { const f = e.target.files[0]; if (f) importarEquipe(f); e.target.value = ''; });
